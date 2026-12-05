@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this report, please cite it as below."
+title: "Sparse-Loop Hybrid: Local-Layer Looping from a 4B Training Study to a Frozen-Weight 2x/3x Qwen4-35B-A3B Runtime"
+type: techreport
+authors:
+  - family-names: Wang
+    given-names: Yian
+    affiliation: Independent Research
+year: 2026
+month: 12
+url: "https://github.com/ShokouP/looped-qwen4"
+license: CC-BY-4.0

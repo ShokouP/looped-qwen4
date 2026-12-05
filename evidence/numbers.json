@@ -1,0 +1,3033 @@
+{
+  "generated": "2026-12-05",
+  "scope": "Locally verifiable measured facts and provenance for the looped-Qwen4 and SLH studies.",
+  "confidence_legend": {
+    "measured": "Value read directly from a machine-readable local artifact or a run log (or recomputed from raw per-item records).",
+    "derived": "Arithmetic performed here from measured values; the inputs are named in locator/quote.",
+    "stated": "Assertion that appears only in prose (model card, report, release card) with no machine-readable backing in the listed artifact.",
+    "unverified": "No local support found."
+  },
+  "counts": {
+    "total": 225,
+    "by_confidence": {
+      "measured": 135,
+      "stated": 47,
+      "derived": 43
+    },
+    "distinct_sources": 48
+  },
+  "items": [
+    {
+      "claim": "Qwen4-35B-A3B text trunk has 40 hidden layers.",
+      "zh": "Qwen4-35B-A3B 文本主干共 40 层。",
+      "value": 40,
+      "unit": "layers",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.num_hidden_layers (line 95)",
+      "quote": "\"num_hidden_layers\": 40,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Hidden size is 2048.",
+      "zh": "隐藏维度为 2048。",
+      "value": 2048,
+      "unit": "dims",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.hidden_size (line 20)",
+      "quote": "\"hidden_size\": 2048,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Layer layout is 10 x (3 x (Gated DeltaNet -> MoE) -> 1 x (Qwen Sparse Attention -> MoE)).",
+      "zh": "层布局为 10×(3×(GDN→MoE)→1×(QSA→MoE))。",
+      "value": "10 x (3 x (GDN -> MoE) -> 1 x (QSA -> MoE))",
+      "unit": "",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\README.md",
+      "locator": "Model Overview, 'Hidden Layout' (line 47)",
+      "quote": "Hidden Layout: 10 × (3 × (Gated DeltaNet → MoE) → 1 × (Qwen Sparse Attention → MoE))",
+      "confidence": "stated"
+    },
+    {
+      "claim": "The 40 layers split into 30 linear-attention (GDN) layers and 10 full-attention (QSA) layers.",
+      "zh": "40 层中 30 层为线性注意力（GDN），10 层为全注意力（QSA）。",
+      "value": {
+        "linear_attention": 30,
+        "full_attention": 10
+      },
+      "unit": "layers",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.layer_types (lines 27-68) counted",
+      "quote": "\"full_attention_interval\": 4,",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Full attention recurs every 4th layer (interval 4).",
+      "zh": "全注意力每 4 层出现一次。",
+      "value": 4,
+      "unit": "layers",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.full_attention_interval (line 14)",
+      "quote": "\"full_attention_interval\": 4,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Total parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP.",
+      "zh": "总参数 35B、激活 3B，另有 20B n-gram 嵌入与 2B MTP。",
+      "value": "35B total / 3B active + 20B n-gram + 2B MTP",
+      "unit": "params",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\README.md",
+      "locator": "Model Overview > Language Model, 'Number of Parameters' (line 42)",
+      "quote": "Number of Parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Native context length is 1,048,576 tokens.",
+      "zh": "原生上下文长度为 1,048,576 token。",
+      "value": 1048576,
+      "unit": "tokens",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\README.md",
+      "locator": "Model Overview, 'Context Length' (line 67)",
+      "quote": "Context Length: 1,048,576 natively.",
+      "confidence": "stated"
+    },
+    {
+      "claim": "max_position_embeddings is 1,048,576.",
+      "zh": "配置中 max_position_embeddings 为 1,048,576。",
+      "value": 1048576,
+      "unit": "positions",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.max_position_embeddings (line 76)",
+      "quote": "\"max_position_embeddings\": 1048576,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Vocabulary / LM output size is 248,320 (padded).",
+      "zh": "词表与 LM 输出维度为 248,320（补齐后）。",
+      "value": 248320,
+      "unit": "tokens",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.vocab_size (line 123)",
+      "quote": "\"vocab_size\": 248320",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Gated DeltaNet uses 16 QK heads and 32 V heads.",
+      "zh": "GDN 使用 16 个 QK 头与 32 个 V 头。",
+      "value": {
+        "qk_heads": 16,
+        "v_heads": 32
+      },
+      "unit": "heads",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.linear_num_key_heads / linear_num_value_heads (lines 71-72)",
+      "quote": "\"linear_num_key_heads\": 16,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "GDN key and value head dimension is 128 each.",
+      "zh": "GDN 的 key/value 头维度各为 128。",
+      "value": 128,
+      "unit": "dims",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.linear_key_head_dim / linear_value_head_dim (lines 70, 73)",
+      "quote": "\"linear_key_head_dim\": 128,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Gated DeltaNet convolution kernel size is 4.",
+      "zh": "GDN 卷积核长度为 4。",
+      "value": 4,
+      "unit": "tokens",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.linear_conv_kernel_dim (line 69)",
+      "quote": "\"linear_conv_kernel_dim\": 4,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "GDN recurrent state dtype is float32 in the reference config.",
+      "zh": "GDN 递推状态在参考配置中为 float32。",
+      "value": "float32",
+      "unit": "",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.mamba_ssm_dtype (line 75)",
+      "quote": "\"mamba_ssm_dtype\": \"float32\",",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Qwen Sparse Attention uses 16 Q heads and 2 KV heads.",
+      "zh": "QSA 使用 16 个 Q 头与 2 个 KV 头。",
+      "value": {
+        "q_heads": 16,
+        "kv_heads": 2
+      },
+      "unit": "heads",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.num_attention_heads / num_key_value_heads (lines 92, 96)",
+      "quote": "\"num_key_value_heads\": 2,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "QSA head dimension is 256.",
+      "zh": "QSA 头维度为 256。",
+      "value": 256,
+      "unit": "dims",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.head_dim (line 17)",
+      "quote": "\"head_dim\": 256,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "RoPE is applied to 64 of the 256 head dims (partial_rotary_factor 0.25).",
+      "zh": "256 维头中 64 维使用 RoPE（比例 0.25）。",
+      "value": 64,
+      "unit": "dims",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.partial_rotary_factor (line 100) x head_dim",
+      "quote": "\"partial_rotary_factor\": 0.25,",
+      "confidence": "derived"
+    },
+    {
+      "claim": "RoPE theta is 10,000,000 with interleaved mRoPE sections [11, 11, 10].",
+      "zh": "RoPE theta 为 10,000,000，mRoPE 分段为 [11,11,10] 且交错。",
+      "value": {
+        "rope_theta": 10000000,
+        "mrope_section": [
+          11,
+          11,
+          10
+        ],
+        "mrope_interleaved": true
+      },
+      "unit": "",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.rope_parameters (lines 107-117)",
+      "quote": "\"rope_theta\": 10000000,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "QSA indexer is MQA with 4 query heads and 1 shared key head, head dim 128.",
+      "zh": "QSA 索引器为 MQA：4 个查询头、1 个共享键头，头维度 128。",
+      "value": {
+        "n_heads": 4,
+        "kv_heads": 1,
+        "head_dim": 128
+      },
+      "unit": "heads",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.indexer_n_heads / indexer_kv_heads / indexer_head_dim (lines 24-25, 23)",
+      "quote": "\"indexer_n_heads\": 4,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Indexer budget is 2048 tokens (512 blocks of 4).",
+      "zh": "索引器预算为 2048 token（512 个 4-token 块）。",
+      "value": 2048,
+      "unit": "tokens",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.indexer_budget (line 21)",
+      "quote": "\"indexer_budget\": 2048,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Indexer compression ratio is 4 (4-token compress boundary).",
+      "zh": "索引器压缩比为 4（4 token 压缩边界）。",
+      "value": 4,
+      "unit": "tokens/block",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.indexer_compress_ratio (line 22)",
+      "quote": "\"indexer_compress_ratio\": 4,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Mixture-of-Experts has 256 routed experts plus 1 shared expert.",
+      "zh": "MoE 有 256 个路由专家，另加 1 个共享专家。",
+      "value": {
+        "routed_experts": 256,
+        "shared_experts": 1
+      },
+      "unit": "experts",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.num_experts (line 93) + model card 'Number of Activated Experts'",
+      "quote": "\"num_experts\": 256,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Each token activates 8 routed experts plus 1 shared expert.",
+      "zh": "每个 token 激活 8 个路由专家加 1 个共享专家。",
+      "value": {
+        "routed": 8,
+        "shared": 1
+      },
+      "unit": "experts/token",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.num_experts_per_tok (line 94)",
+      "quote": "\"num_experts_per_tok\": 8,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Expert intermediate dimension is 512; shared expert intermediate size is also 512.",
+      "zh": "专家中间维度 512；共享专家中间维度亦为 512。",
+      "value": {
+        "expert": 512,
+        "shared_expert": 512
+      },
+      "unit": "dims",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.moe_intermediate_size / shared_expert_intermediate_size (lines 78, 119)",
+      "quote": "\"moe_intermediate_size\": 512,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Router auxiliary loss coefficient is 0.001; expert output gate is sigmoid.",
+      "zh": "路由辅助损失系数 0.001；专家输出门为 sigmoid。",
+      "value": {
+        "router_aux_loss_coef": 0.001,
+        "output_gate_type": "sigmoid"
+      },
+      "unit": "",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.router_aux_loss_coef (line 118), output_gate_type (line 97)",
+      "quote": "\"router_aux_loss_coef\": 0.001,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Gated residual (hyper-connection) has 4 branches with a bottleneck rank of 256.",
+      "zh": "门控残差（超连接）有 4 条分支，瓶颈秩为 256。",
+      "value": {
+        "branches": 4,
+        "lowrank": 256
+      },
+      "unit": "",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.hc_count / hc_lowrank (lines 15-16)",
+      "quote": "\"hc_count\": 4,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Each token carries four residual streams of width 2048; h_nextn flattens them to 8192 for MTP.",
+      "zh": "每个 token 有四路宽度 2048 的残差；MTP 接收展平后的 8192 维 h_nextn。",
+      "value": {
+        "streams": 4,
+        "width": 2048,
+        "flattened": 8192
+      },
+      "unit": "dims",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\MTP架构设计.md",
+      "locator": "section '目标图与草稿图' (line 40)",
+      "quote": "每个 token 有四路宽度为 2048 的残差。",
+      "confidence": "stated"
+    },
+    {
+      "claim": "PLE n-gram embedding has a 10,000,000-entry base table with ngram_size 3.",
+      "zh": "PLE n-gram 嵌入基础表 10,000,000 行，ngram_size 为 3。",
+      "value": {
+        "ngram_vocab_size_base": 10000000,
+        "ngram_size": 3
+      },
+      "unit": "",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.ngram_vocab_size_base (line 91), ngram_size (line 90)",
+      "quote": "\"ngram_vocab_size_base\": 10000000,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "PLE embedding dimension is 2048 and PLE is attached at layer id 2.",
+      "zh": "PLE 嵌入维度 2048，挂在层号 2 上。",
+      "value": {
+        "ple_embed_dim": 2048,
+        "ple_layer_ids": [
+          2
+        ]
+      },
+      "unit": "",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.ple_embed_dim (line 102), ple_layer_ids (lines 103-105)",
+      "quote": "\"ple_embed_dim\": 2048,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Each token reads 16 PLE rows (8 for bigrams, 8 for trigrams, heads_per_ngram 8, 128 split parts).",
+      "zh": "每个 token 读取 16 行 PLE（二元/三元各 8 行；heads_per_ngram 8、split_ngram_parts 128）。",
+      "value": {
+        "rows_per_token": 16,
+        "heads_per_ngram": 8,
+        "split_ngram_parts": 128
+      },
+      "unit": "rows",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.heads_per_ngram (line 18), split_ngram_parts (line 120) + model card",
+      "quote": "\"heads_per_ngram\": 8,",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Local PLE tensor has 160,003,584 rows x 128 elements; Q5_0 stores 88 B per row for 14,080,315,392 B total.",
+      "zh": "本地 PLE 张量 160,003,584 行×128 元素；Q5_0 每行 88 字节，整表 14,080,315,392 字节。",
+      "value": {
+        "rows": 160003584,
+        "elems_per_row": 128,
+        "bytes_per_row_q5_0": 88,
+        "total_bytes": 14080315392
+      },
+      "unit": "bytes",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 二, first paragraph (line 24)",
+      "quote": "PLE 张量有 160,003,584 行、每行 128 个元素，Q5_0 每行占 88 字节",
+      "confidence": "stated"
+    },
+    {
+      "claim": "PLE logical row payload is 1,408 B per token (16 rows x 88 B).",
+      "zh": "PLE 每 token 逻辑行载荷为 1,408 字节（16 行×88 字节）。",
+      "value": 1408,
+      "unit": "bytes/token",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 二, first paragraph (line 24)",
+      "quote": "逻辑行载荷为 **1,408 B/token**",
+      "confidence": "stated"
+    },
+    {
+      "claim": "8192 and 16384 input tokens correspond to about 11 and 22 MiB of PLE row payload.",
+      "zh": "8192 与 16384 输入约对应 11 与 22 MiB 的 PLE 行载荷。",
+      "value": {
+        "8192": "11 MiB",
+        "16384": "22 MiB"
+      },
+      "unit": "MiB",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 二, first paragraph (line 24)",
+      "quote": "8192 和 16384 个 token 分别对应 11 和 22 MiB 的行载荷总量",
+      "confidence": "stated"
+    },
+    {
+      "claim": "The model has exactly 1 MTP layer, trained with multiple steps.",
+      "zh": "模型有 1 层 MTP，按多步训练。",
+      "value": 1,
+      "unit": "layers",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.mtp_num_hidden_layers (line 88), mtp.num_hidden_layers (line 85)",
+      "quote": "\"mtp_num_hidden_layers\": 1,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The single MTP layer is a full-attention layer with rope_theta 1e7.",
+      "zh": "这层 MTP 为全注意力层，rope_theta 为 1e7。",
+      "value": {
+        "layer_types": [
+          "full_attention"
+        ],
+        "rope_theta": 10000000,
+        "hybrid": true
+      },
+      "unit": "",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.mtp block (lines 79-87)",
+      "quote": "\"num_hidden_layers\": 1,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "MTP does not use dedicated embeddings.",
+      "zh": "MTP 不使用独立嵌入。",
+      "value": false,
+      "unit": "bool",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "text_config.mtp_use_dedicated_embeddings (line 89)",
+      "quote": "\"mtp_use_dedicated_embeddings\": false,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Official MTP head is one layer trained over multiple steps; the runtime keeps it frozen and on its original draft graph.",
+      "zh": "官方 MTP 头为一层、经多步训练；运行时保持冻结并使用其原生草稿图。",
+      "value": "1 frozen layer, original draft graph",
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\MTP架构设计.md",
+      "locator": "section '目标图与草稿图' (line 42) and '何时值得开启' (line 59)",
+      "quote": "官方 MTP 为一层，经过多步训练。",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Vision encoder depth is 27 with hidden size 1152.",
+      "zh": "视觉编码器深度 27，隐藏维度 1152。",
+      "value": {
+        "depth": 27,
+        "hidden_size": 1152
+      },
+      "unit": "",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "vision_config.depth / hidden_size (lines 130, 132)",
+      "quote": "\"depth\": 27,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Vision patch size is 16 with temporal patch size 2 and spatial merge size 2.",
+      "zh": "视觉 patch 为 16，时间 patch 为 2，空间合并为 2。",
+      "value": {
+        "patch_size": 16,
+        "temporal_patch_size": 2,
+        "spatial_merge_size": 2
+      },
+      "unit": "pixels",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "vision_config.patch_size / temporal_patch_size / spatial_merge_size (lines 140-142)",
+      "quote": "\"patch_size\": 16,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Vision encoder projects to 2048 dims with intermediate size 4304 and 16 heads.",
+      "zh": "视觉编码器输出 2048 维，中间维度 4304，16 个头。",
+      "value": {
+        "out_hidden_size": 2048,
+        "intermediate_size": 4304,
+        "num_heads": 16
+      },
+      "unit": "",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "vision_config.out_hidden_size / intermediate_size / num_heads (lines 139, 135, 137)",
+      "quote": "\"out_hidden_size\": 2048,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Vision position table holds 2304 embeddings (= 48 x 48 patches).",
+      "zh": "视觉位置表有 2304 个嵌入（= 48×48 个 patch）。",
+      "value": 2304,
+      "unit": "positions",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "vision_config.num_position_embeddings (line 138)",
+      "quote": "\"num_position_embeddings\": 2304,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Image token id is 248056; video token id is 248057; vision start/end ids are 248053/248054.",
+      "zh": "图像 token id 为 248056，视频为 248057，视觉起止为 248053/248054。",
+      "value": {
+        "image_token_id": 248056,
+        "video_token_id": 248057,
+        "vision_start_token_id": 248053,
+        "vision_end_token_id": 248054
+      },
+      "unit": "token id",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "top-level image_token_id (line 5), video_token_id (line 127), vision_start/end_token_id (lines 144-145)",
+      "quote": "\"image_token_id\": 248056,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Architecture class is Qwen4MoeForConditionalGeneration (multimodal, not text-only).",
+      "zh": "架构类为 Qwen4MoeForConditionalGeneration（多模态，非纯文本）。",
+      "value": "Qwen4MoeForConditionalGeneration",
+      "unit": "",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "architectures[0] (line 3)",
+      "quote": "\"Qwen4MoeForConditionalGeneration\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The loop repeats zero-based layers 20-23 (three GDN layers plus one QSA layer).",
+      "zh": "循环重复零起点第 20–23 层（三个 GDN 层加一个 QSA 层）。",
+      "value": {
+        "first": 20,
+        "last": 23,
+        "gdn_layers": 3,
+        "qsa_layers": 1
+      },
+      "unit": "layer index",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\llama-qwen4-loop.patch",
+      "locator": "configure_qwen4_loop: first = 20; end = 24; width = end - first",
+      "quote": "constexpr int32_t first = 20;",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Graph steps are 40 for 1x, 44 for 2x and 48 for 3x (steps = 40 + (passes-1)*4).",
+      "zh": "图步数为 1× 40、2× 44、3× 48（steps = 40 + (passes-1)×4）。",
+      "value": {
+        "1x": 40,
+        "2x": 44,
+        "3x": 48
+      },
+      "unit": "graph steps",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\llama-qwen4-loop.patch",
+      "locator": "const int32_t steps = original_layers + (passes - 1) * width;",
+      "quote": "const int32_t steps = original_layers + (passes - 1) * width;",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Runtime log confirms 2 passes over layers 20..23, 44 graph steps, 44 independent cache addresses, 40 parameter layers.",
+      "zh": "运行日志确认：20..23 层执行 2 遍、44 个图步骤、44 个独立缓存地址、40 层参数。",
+      "value": "2 passes / 44 steps / 44 cache addresses / 40 parameter layers",
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\2x-q4.log",
+      "locator": "line containing 'Qwen4 loop:'",
+      "quote": "Qwen4 loop: 2 passes over layers 20..23, 44 graph steps, 44 independent cache addresses, 40 parameter layers",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Runtime log confirms 3 passes over layers 20..23, 48 graph steps.",
+      "zh": "运行日志确认：20..23 层执行 3 遍、48 个图步骤。",
+      "value": "3 passes / 48 steps / 48 cache addresses / 40 parameter layers",
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\3x-q4.log",
+      "locator": "line containing 'Qwen4 loop:'",
+      "quote": "Qwen4 loop: 3 passes over layers 20..23, 48 graph steps, 48 independent cache addresses, 40 parameter layers",
+      "confidence": "measured"
+    },
+    {
+      "claim": "At 4096 context the 1x main QSA KV buffer is 80.00 MiB over 10 layers (K 40 + V 40, f16).",
+      "zh": "4096 上下文下 1× 主 QSA KV 缓冲为 80.00 MiB / 10 层（K 40 + V 40，f16）。",
+      "value": 80.0,
+      "unit": "MiB",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\2x-q4-baseline.log",
+      "locator": "llama_kv_cache buffer size line",
+      "quote": "CUDA0 KV buffer size =    80.00 MiB",
+      "confidence": "measured"
+    },
+    {
+      "claim": "At 4096 context the 1x indexer KV buffer is 20.00 MiB over 10 layers (K 20, V 0).",
+      "zh": "4096 上下文下 1× 索引器 KV 缓冲为 20.00 MiB / 10 层（K 20，V 0）。",
+      "value": 20.0,
+      "unit": "MiB",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\2x-q4-baseline.log",
+      "locator": "second llama_kv_cache buffer size line",
+      "quote": "CUDA0 KV buffer size =    20.00 MiB",
+      "confidence": "measured"
+    },
+    {
+      "claim": "At 4096 context the 1x GDN recurrent buffer is 63.09 MiB (R 2.81 + S 60.00 + P 0.28, f32).",
+      "zh": "4096 上下文下 1× GDN 递推缓冲为 63.09 MiB（R 2.81 + S 60.00 + P 0.28，f32）。",
+      "value": 63.09,
+      "unit": "MiB",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\2x-q4-baseline.log",
+      "locator": "llama_memory_recurrent size line",
+      "quote": "CUDA0 RS buffer size =    63.09 MiB",
+      "confidence": "measured"
+    },
+    {
+      "claim": "At 4096 context the 2x main QSA KV buffer is 88.00 MiB over 11 layers.",
+      "zh": "4096 上下文下 2× 主 QSA KV 缓冲为 88.00 MiB / 11 层。",
+      "value": 88.0,
+      "unit": "MiB",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\2x-q4.log",
+      "locator": "llama_kv_cache size line (88.00 MiB, 4096 cells, 11 layers)",
+      "quote": "CUDA0 KV buffer size =    88.00 MiB",
+      "confidence": "measured"
+    },
+    {
+      "claim": "At 4096 context the 2x indexer KV buffer is 22.00 MiB over 11 layers.",
+      "zh": "4096 上下文下 2× 索引器 KV 缓冲为 22.00 MiB / 11 层。",
+      "value": 22.0,
+      "unit": "MiB",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\2x-q4.log",
+      "locator": "second llama_kv_cache size line",
+      "quote": "CUDA0 KV buffer size =    22.00 MiB",
+      "confidence": "measured"
+    },
+    {
+      "claim": "At 4096 context the 2x GDN recurrent buffer is 69.38 MiB over 44 entries (R 3.09 + S 66.00 + P 0.28).",
+      "zh": "4096 上下文下 2× GDN 递推缓冲为 69.38 MiB / 44 项（R 3.09 + S 66.00 + P 0.28）。",
+      "value": 69.38,
+      "unit": "MiB",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\2x-q4.log",
+      "locator": "llama_memory_recurrent size line",
+      "quote": "CUDA0 RS buffer size =    69.38 MiB",
+      "confidence": "measured"
+    },
+    {
+      "claim": "At 4096 context the 3x main QSA KV buffer is 96.00 MiB over 12 layers.",
+      "zh": "4096 上下文下 3× 主 QSA KV 缓冲为 96.00 MiB / 12 层。",
+      "value": 96.0,
+      "unit": "MiB",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\3x-q4.log",
+      "locator": "llama_kv_cache size line (96.00 MiB, 4096 cells, 12 layers)",
+      "quote": "CUDA0 KV buffer size =    96.00 MiB",
+      "confidence": "measured"
+    },
+    {
+      "claim": "At 4096 context the 3x indexer KV buffer is 24.00 MiB over 12 layers.",
+      "zh": "4096 上下文下 3× 索引器 KV 缓冲为 24.00 MiB / 12 层。",
+      "value": 24.0,
+      "unit": "MiB",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\3x-q4.log",
+      "locator": "second llama_kv_cache size line",
+      "quote": "CUDA0 KV buffer size =    24.00 MiB",
+      "confidence": "measured"
+    },
+    {
+      "claim": "At 4096 context the 3x GDN recurrent buffer is 75.66 MiB over 48 entries (R 3.38 + S 72.00 + P 0.28).",
+      "zh": "4096 上下文下 3× GDN 递推缓冲为 75.66 MiB / 48 项（R 3.38 + S 72.00 + P 0.28）。",
+      "value": 75.66,
+      "unit": "MiB",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\3x-q4.log",
+      "locator": "llama_memory_recurrent size line",
+      "quote": "CUDA0 RS buffer size =    75.66 MiB",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Each extra pass at 4096 context costs 8 MiB main KV + 2 MiB indexer KV + 6.29 MiB recurrent = 16.29 MiB.",
+      "zh": "4096 上下文下每多一遍额外占用 8 MiB 主 KV + 2 MiB 索引 KV + 6.29 MiB 递推 = 16.29 MiB。",
+      "value": {
+        "main_kv": 8,
+        "indexer_kv": 2,
+        "recurrent": 6.29,
+        "total": 16.29
+      },
+      "unit": "MiB",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 二, paragraph on 4096 context (line 35)",
+      "quote": "额外一遍的主 KV 多 8 MiB，索引 KV 多 2 MiB，递推缓冲多约 6.29 MiB，三项合计 **16.29 MiB**",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Extrapolated extra-pass cost is about 26.29 MiB at 8K and 46.29 MiB at 16K (not measured).",
+      "zh": "外推的每多一遍开销在 8K 约 26.29 MiB、16K 约 46.29 MiB（未实测）。",
+      "value": {
+        "8K": 26.29,
+        "16K": 46.29
+      },
+      "unit": "MiB",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 二, paragraph on 4096 context (line 35)",
+      "quote": "三项增量在 8K、16K 下分别约为 26.29、46.29 MiB；两项是外推",
+      "confidence": "stated"
+    },
+    {
+      "claim": "At 1024 context (smoke matrix) QSA KV + indexer is 25.00 / 27.50 / 30.00 MiB for 1x / 2x / 3x.",
+      "zh": "1024 上下文冒烟矩阵下 QSA KV+索引器为 1×/2×/3× 分别 25.00 / 27.50 / 30.00 MiB。",
+      "value": {
+        "1x": 25.0,
+        "2x": 27.5,
+        "3x": 30.0
+      },
+      "unit": "MiB",
+      "source": "D:\\train\\runs\\qwen4-loop-q4-v1\\evidence.json",
+      "locator": "/runs/1/kv_buffers_mib, /runs/1..2; execution lines 'KV buffer size = 20.00/5.00 MiB'",
+      "quote": "CUDA0 KV buffer size =    20.00 MiB",
+      "confidence": "measured"
+    },
+    {
+      "claim": "At 1024 context GDN recurrent buffer is 63.09 / 69.38 / 75.66 MiB for 1x / 2x / 3x (context independent).",
+      "zh": "1024 上下文下 GDN 递推缓冲为 1×/2×/3× 分别 63.09 / 69.38 / 75.66 MiB（与上下文无关）。",
+      "value": {
+        "1x": 63.09,
+        "2x": 69.38,
+        "3x": 75.66
+      },
+      "unit": "MiB",
+      "source": "D:\\train\\runs\\qwen4-loop-q4-v1\\evidence.json",
+      "locator": "/runs/*/recurrent_buffers_mib",
+      "quote": "\"recurrent_buffers_mib\": 63.09",
+      "confidence": "measured"
+    },
+    {
+      "claim": "CUDA graph node counts are 5390 / 5920 / 6450 for 1x / 2x / 3x.",
+      "zh": "CUDA 图节点数为 1×/2×/3× 分别 5390 / 5920 / 6450。",
+      "value": {
+        "1x": 5390,
+        "2x": 5920,
+        "3x": 6450
+      },
+      "unit": "nodes",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\2x-q4-baseline.log",
+      "locator": "1x: 'graph: nodes = 5390' in 2x-q4-baseline.log; 2x: 5920 in 2x-q4.log; 3x: 6450 in 3x-q4.log",
+      "quote": "graph: nodes = 5390, splits = 2, input objects = 6, input tensors = 18",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Main CUDA weight buffer is 20,628.48 MiB; CPU-mapped PLE buffer is 13,428.04 MiB.",
+      "zh": "主 CUDA 权重缓冲 20,628.48 MiB；CPU 映射的 PLE 缓冲 13,428.04 MiB。",
+      "value": {
+        "cuda0_model_buffer_mib": 20628.48,
+        "cpu_mapped_mib": 13428.04
+      },
+      "unit": "MiB",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\1x-q4.json",
+      "locator": "/loaded entries 'CUDA0 model buffer size' and 'CPU_Mapped model buffer size'",
+      "quote": "CUDA0 model buffer size = 20628.48 MiB",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Writeback mixes the two passes as A + exp(-decay) * (B - A), where A is pass 1 output and B is pass 2 output.",
+      "zh": "写回公式为 A + exp(-decay)×(B−A)，A 为第一遍输出、B 为第二遍输出。",
+      "value": "res = A + exp(-decay) * (B - A)",
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\qwen4-loop-mtp-writeback.patch",
+      "locator": "src/models/qwen4exp.cpp: ggml_add(ctx0, first_pass_out, ggml_scale(ctx0, delta, model.qwen4_repeat_weight))",
+      "quote": "res_hc = ggml_add(ctx0, first_pass_out, ggml_scale(ctx0, delta, model.qwen4_repeat_weight));",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Writeback weight is exp(-decay); decay=ln(2)=0.693147 gives weight 0.5 (half strength).",
+      "zh": "写回权重为 exp(-decay)；decay=ln(2)=0.693147 时权重为 0.5（半强度）。",
+      "value": {
+        "decay": 0.693147180559945,
+        "weight": 0.5
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\qwen4-loop-mtp-writeback.patch",
+      "locator": "qwen4_repeat_weight = static_cast<float>(std::exp(-decay));",
+      "quote": "qwen4_repeat_weight = static_cast<float>(std::exp(-decay));",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Zero decay gives the full second pass; the mix is applied at the block output before original layer 24.",
+      "zh": "decay 为 0 时写入全强度；混合发生在原第 24 层之前的块出口。",
+      "value": "block output before layer 24",
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\WRITEBACK.md",
+      "locator": "first paragraph (line 3) and Chinese paragraph (line 5)",
+      "quote": "Zero decay gives the full second pass.",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Writeback requires exactly two passes; any other pass count throws.",
+      "zh": "写回仅允许恰好两遍，其他遍数直接报错。",
+      "value": "QWEN4_LOOP_DECAY requires exactly two passes",
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\qwen4-loop-mtp-writeback.patch",
+      "locator": "src/llama-model.cpp decay argument validation",
+      "quote": "QWEN4_LOOP_DECAY requires exactly two passes",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Loop mode refuses to start unless the trunk has exactly 40 layers, and loop layers must have independent cache addresses and no PLE input.",
+      "zh": "循环模式要求主干恰好 40 层，且循环层必须有独立缓存地址、不接收 PLE 输入。",
+      "value": "requires a 40-layer trunk; independent cache addresses; no PLE input",
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\llama-qwen4-loop.patch",
+      "locator": "configure_qwen4_loop validation block",
+      "quote": "Qwen4 loop requires a 40-layer trunk",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Loop is enabled by environment variable QWEN4_LOOP_PASSES, accepting 1, 2 or 3.",
+      "zh": "循环通过环境变量 QWEN4_LOOP_PASSES 开启，取值为 1、2 或 3。",
+      "value": {
+        "env": "QWEN4_LOOP_PASSES",
+        "allowed": [
+          1,
+          2,
+          3
+        ]
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\llama-qwen4-loop.patch",
+      "locator": "configure_qwen4_loop: QWEN4_LOOP_PASSES must be 1, 2 or 3",
+      "quote": "QWEN4_LOOP_PASSES must be 1, 2 or 3",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Each pass gets its own cache address: kv_source_impl[dst] = dst for the appended layers.",
+      "zh": "每一遍有独立缓存地址：追加层满足 kv_source_impl[dst] = dst。",
+      "value": "kv_source_impl[dst] = dst",
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\llama-qwen4-loop.patch",
+      "locator": "layer duplication loop",
+      "quote": "hparams.kv_source_impl[dst] = dst;",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Decode latency is 13.2228 ms/token (75.63 tok/s) for 1x, from three 256-token greedy runs.",
+      "zh": "1× 解码为 13.2228 ms/token（75.63 tok/s），来自三个 256-token 贪心运行。",
+      "value": {
+        "ms_per_token": 13.2228,
+        "tok_per_s": 75.63
+      },
+      "unit": "ms/token",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\1x-q4.json",
+      "locator": "/speed[0..2].predicted_ms summed / 765",
+      "quote": "\"predicted_ms\": 3463.714",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Decode latency is 14.1050 ms/token (70.90 tok/s) for 2x on the same three prompts.",
+      "zh": "2× 在同一组三个提示上为 14.1050 ms/token（70.90 tok/s）。",
+      "value": {
+        "ms_per_token": 14.105,
+        "tok_per_s": 70.9
+      },
+      "unit": "ms/token",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\2x-q4.json",
+      "locator": "/speed[0..2].predicted_ms summed / 765",
+      "quote": "\"predicted_ms\": 3564.969",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Decode latency is 14.1444 ms/token (70.70 tok/s) for 3x on the same three prompts.",
+      "zh": "3× 在同一组三个提示上为 14.1444 ms/token（70.70 tok/s）。",
+      "value": {
+        "ms_per_token": 14.1444,
+        "tok_per_s": 70.7
+      },
+      "unit": "ms/token",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\3x-q4.json",
+      "locator": "/speed[0..2].predicted_ms summed / 765",
+      "quote": "\"predicted_ms\": 3753.913",
+      "confidence": "derived"
+    },
+    {
+      "claim": "2x costs +0.882 ms/token over 1x, i.e. +6.67% decode latency.",
+      "zh": "2× 相对 1× 每 token 多 0.882 毫秒，即解码延迟增加 6.67%。",
+      "value": {
+        "delta_ms_per_token": 0.882,
+        "delta_pct": 6.67
+      },
+      "unit": "ms/token",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 一, first paragraph (line 14)",
+      "quote": "合并后为 **0.882 ms/token，增加 6.67%**",
+      "confidence": "derived"
+    },
+    {
+      "claim": "3x costs +0.922 ms/token over 1x, i.e. +6.97% decode latency.",
+      "zh": "3× 相对 1× 每 token 多 0.922 毫秒，即解码延迟增加 6.97%。",
+      "value": {
+        "delta_ms_per_token": 0.922,
+        "delta_pct": 6.97
+      },
+      "unit": "ms/token",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\3x-q4.json",
+      "locator": "derived from /speed[0..2].predicted_ms of 3x-q4.json vs 1x-q4.json",
+      "quote": "\"predicted_per_token_ms\": 14.721227450980392",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Per-prompt 2x-minus-1x latency deltas are 0.40, 1.78 and 0.47 ms/token.",
+      "zh": "逐提示的 2× 减 1× 延迟增量为 0.40、1.78、0.47 ms/token。",
+      "value": [
+        0.4,
+        1.78,
+        0.47
+      ],
+      "unit": "ms/token",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 一, first paragraph (line 14)",
+      "quote": "三对延迟增量分别为 0.40、1.78、0.47 ms/token",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Latency conditions: three English continuation prompts of 41/42/40 templated tokens, 256 generated tokens each, MTP off, greedy, reasoning off, 4096 context.",
+      "zh": "延迟条件：三个英文续写提示，模板后 41/42/40 token，各生成 256 token，关闭 MTP、贪心、关闭思考，4096 上下文。",
+      "value": {
+        "prompts": 3,
+        "prompt_tokens": [
+          41,
+          42,
+          40
+        ],
+        "generated_tokens": 256,
+        "mtp": "off",
+        "decoding": "greedy",
+        "context": 4096
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 一, first paragraph (line 14)",
+      "quote": "速度取同一组 3 个英文续写提示，模板后输入分别为 41、42、40 token，每条固定生成 256 token，关闭 MTP、贪心、关闭思考",
+      "confidence": "stated"
+    },
+    {
+      "claim": "The ms/token figure divides total decode milliseconds by 3 x 255 steps, i.e. the first token is billed to the prompt phase.",
+      "zh": "ms/token 口径为总解码毫秒除以 3×255 步，即首 token 计入提示阶段。",
+      "value": {
+        "steps_per_run": 255,
+        "total_steps": 765
+      },
+      "unit": "steps",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 一, first paragraph (line 14)",
+      "quote": "首 token 归入提示阶段，总解码毫秒除以 3×255 个解码步",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Break-even requires 2x to shorten natural output by more than 6.25% (D2/D1 < 0.9375) when prefill is equal.",
+      "zh": "若两边预填充相同，2× 要回本需自然输出缩短超过 6.25%（D₂/D₁ < 0.9375）。",
+      "value": {
+        "ratio_threshold": 0.9375,
+        "shortening_pct": 6.25
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 一, '输出要缩短多少才能回本？' (line 16)",
+      "quote": "2× 更快的条件为 D₂/D₁ < 13.223/14.105 = **0.9375**，即自然结束所需的解码步数要减少超过 **6.25%**",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Routing delay budget example: with a 5% latency allowance and h=0.10 ms, at most about 63.6% of positions may take the second pass.",
+      "zh": "路由延迟预算算例：容许 +5% 延迟、h=0.10 ms 时，最多约 63.6% 的位置可走第二遍。",
+      "value": 63.6,
+      "unit": "% of positions",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 一, '路由的延迟预算' (line 20)",
+      "quote": "q ≤ (0.05×13.223 − 0.10)/0.882 ≈ **63.6%**",
+      "confidence": "stated"
+    },
+    {
+      "claim": "A hypothetical shallow-prefill scenario (W=1024, f=0.50, rho=0.25, alpha=0.80) gives 1.49x prefill and 1.36x end-to-end first-token speedup at 8K.",
+      "zh": "假设浅预填充情景（W=1024、f=0.50、ρ=0.25、α=0.80）在 8K 下给出 1.49× 预填充、1.36× 首 token 端到端加速。",
+      "value": {
+        "prefill_speedup_8k": 1.49,
+        "e2e_speedup_8k": 1.36
+      },
+      "unit": "x",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 二, scenario table (lines 28-31)",
+      "quote": "| 8K 输入 | 1.49× | 1.36× |",
+      "confidence": "stated"
+    },
+    {
+      "claim": "The same shallow-prefill scenario gives 1.54x prefill and 1.39x end-to-end at 16K.",
+      "zh": "同一情景在 16K 下给出 1.54× 预填充、1.39× 首 token 端到端加速。",
+      "value": {
+        "prefill_speedup_16k": 1.54,
+        "e2e_speedup_16k": 1.39
+      },
+      "unit": "x",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 二, scenario table (lines 28-31)",
+      "quote": "| 16K 输入 | 1.54× | 1.39× |",
+      "confidence": "stated"
+    },
+    {
+      "claim": "OneShot trigger position audit: 141,035 of 1,151,661 eligible positions (12.25%) trigger, with 0 of 1,601 comparison splits hit directly.",
+      "zh": "OneShot 触发审计：1,151,661 个可选位置中 141,035 个触发（12.25%），1,601 个比较处分岔直接命中 0 个。",
+      "value": {
+        "triggered": 141035,
+        "eligible": 1151661,
+        "pct": 12.25,
+        "direct_hits": 0,
+        "splits": 1601
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 四, table (lines 55-59)",
+      "quote": "141,035 / 1,151,661（12.25%）",
+      "confidence": "stated"
+    },
+    {
+      "claim": "The candidate rule (look at the already-generated line prefix) triggers 13,680 times (1.19%) and directly hits 671/1,601 splits (41.91%).",
+      "zh": "候选规则（查看已生成行前缀）触发 13,680 次（1.19%），直接命中 671/1,601 个分岔（41.91%）。",
+      "value": {
+        "triggered": 13680,
+        "pct": 1.19,
+        "direct_hits": 671,
+        "splits": 1601,
+        "hit_pct": 41.91
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 四, table (lines 55-59)",
+      "quote": "13,680 / 1,151,661（1.19%）",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Uniform random triggering with the same budget would hit an expected 197.9 (OneShot) and 20.3 (candidate rule) splits.",
+      "zh": "同预算下按模块内均匀随机触发的期望命中为 OneShot 197.9、候选规则 20.3 处。",
+      "value": {
+        "oneshot_random_expected": 197.9,
+        "candidate_rule_random_expected": 20.3
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 四, table (lines 55-59)",
+      "quote": "| 各模块内按同样次数均匀随机触发的期望命中数 | 197.9 | 20.3 |",
+      "confidence": "stated"
+    },
+    {
+      "claim": "GPQA Diamond single pass (1x, Q4_K_M) answers 81 of 198 correctly (40.91%).",
+      "zh": "GPQA Diamond 单遍（1×、Q4_K_M）答对 81/198（40.91%）。",
+      "value": {
+        "correct": 81,
+        "total": 198,
+        "pct": 40.91
+      },
+      "unit": "items",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\1x-q4.json",
+      "locator": "/cases counted where correct == true",
+      "quote": "\"correct\": true,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "GPQA Diamond full-strength 2x answers 65 of 198 correctly (32.83%).",
+      "zh": "全强度 2× 答对 65/198（32.83%）。",
+      "value": {
+        "correct": 65,
+        "total": 198,
+        "pct": 32.83
+      },
+      "unit": "items",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\2x-q4.json",
+      "locator": "/cases counted where correct == true",
+      "quote": "\"variant\": \"2x-q4\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "GPQA Diamond half-strength 2x (writeback decay ln2, weight 0.5) answers 73 of 198 correctly (36.87%).",
+      "zh": "半强度 2×（写回 decay=ln2、权重 0.5）答对 73/198（36.87%）。",
+      "value": {
+        "correct": 73,
+        "total": 198,
+        "pct": 36.87,
+        "loop_decay": 0.693147180559945,
+        "repeat_weight": 0.5
+      },
+      "unit": "items",
+      "source": "D:\\train\\runs\\qwen4-2x-q4-mtp-writeback\\gpqa-half\\2x-q4-decay-0.693147180559945.json",
+      "locator": "/cases counted; /loop_decay and /repeat_weight",
+      "quote": "\"repeat_weight\": 0.5",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Half-strength 2x under the alternative choice order answers 69 of 198 (choice-order ablation).",
+      "zh": "半强度 2× 在另一选项顺序下答对 69/198（选项顺序消融）。",
+      "value": {
+        "correct": 69,
+        "total": 198
+      },
+      "unit": "items",
+      "source": "D:\\train\\runs\\qwen4-2x-q4-mtp-writeback\\gpqa-half\\choice-order\\2x-q4-decay-0.693147180559945.json",
+      "locator": "/cases counted where correct == true",
+      "quote": "\"variant\": \"2x-q4-decay-0.693147180559945\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Paired 1x vs 2x on 198 items: both correct 46, both wrong 98, 1x-only 35, 2x-only 19.",
+      "zh": "198 题配对 1×/2×：都对 46、都错 98、仅 1× 对 35、仅 2× 对 19。",
+      "value": {
+        "both_correct": 46,
+        "both_wrong": 98,
+        "single_only": 35,
+        "loop_only": 19,
+        "total": 198
+      },
+      "unit": "items",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\1x-q4.json",
+      "locator": "aligned by /cases[i].id against 2x-q4.json",
+      "quote": "\"correct\": false",
+      "confidence": "derived"
+    },
+    {
+      "claim": "The paired 1x-vs-2x exact two-sided McNemar p is 0.040224.",
+      "zh": "1× 对 2× 的双侧精确 McNemar 检验 p = 0.040224。",
+      "value": 0.040224,
+      "unit": "p-value",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\2x-q4\\package-verification.json",
+      "locator": "/gpqa_full_strength/mcnemar_exact_two_sided_unadjusted",
+      "quote": "\"mcnemar_exact_two_sided_unadjusted\": 0.0402235640957167",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The 2x regression is significant only if the p value is left uncorrected for multiple comparisons.",
+      "zh": "2× 的退化只有在不对多重比较做校正时才达到显著。",
+      "value": "uncorrected p only",
+      "unit": "",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\2x-q4\\README.md",
+      "locator": "Chinese section, GPQA paragraph (line 34)",
+      "quote": "双侧精确 McNemar 检验的未校正 p = 0.040",
+      "confidence": "stated"
+    },
+    {
+      "claim": "3x answers 54 of 156 paired items; 1x answers 66 of the same 156.",
+      "zh": "3× 在 156 道配对题上答对 54 道；1× 在同一 156 题上答对 66 道。",
+      "value": {
+        "loop_correct": 54,
+        "single_correct": 66,
+        "scored": 156
+      },
+      "unit": "items",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\3x-q4\\package-verification.json",
+      "locator": "/gpqa_full_strength_partial",
+      "quote": "\"scored\": 156,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Paired 1x vs 3x on those 156 items: 33 lost, 21 gained, exact two-sided McNemar p = 0.133674.",
+      "zh": "这 156 题上 1× 对 3× 的配对：丢 33 题、得 21 题，双侧精确 McNemar p = 0.133674。",
+      "value": {
+        "single_only": 33,
+        "loop_only": 21,
+        "p": 0.133674
+      },
+      "unit": "items",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\3x-q4\\package-verification.json",
+      "locator": "/gpqa_full_strength_partial",
+      "quote": "\"mcnemar_exact_two_sided_unadjusted\": 0.13367423536410528",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The 3x GPQA run covers only 156 of 198 items because it was interrupted.",
+      "zh": "3× 的 GPQA 运行只覆盖 198 题中的 156 题，原因是中途被打断。",
+      "value": {
+        "scored": 156,
+        "total": 198
+      },
+      "unit": "items",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\3x-q4.log",
+      "locator": "tail of log: 'Received second interrupt, terminating immediately.' then a docker CalledProcessError",
+      "quote": "Received second interrupt, terminating immediately.",
+      "confidence": "measured"
+    },
+    {
+      "claim": "GPQA protocol: Diamond subset, 198 items, 4096 context, seed 42, temperature 0, reasoning off, max 3 answer tokens, grammar [A-D].",
+      "zh": "GPQA 协议：Diamond 子集、198 题、4096 上下文、seed 42、temperature 0、关闭思考、最多 3 个作答 token、语法 [A-D]。",
+      "value": {
+        "subset": "diamond",
+        "items": 198,
+        "context": 4096,
+        "seed": 42,
+        "temperature": 0,
+        "reasoning_effort": "off",
+        "max_answer_tokens": 3,
+        "answer_grammar": "root ::= [A-D]"
+      },
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\protocol.json",
+      "locator": "top-level keys",
+      "quote": "\"answer_grammar\": \"root ::= [A-D]\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "GPQA items come from the official repository at a pinned commit with archive sha256 461ae732...08dc.",
+      "zh": "GPQA 题目来自官方仓库固定提交，压缩包 sha256 为 461ae732…08dc。",
+      "value": "461ae7329f15a3e35f8184d2dac24b990f34fdf12f366ca4062d8e6638cd08dc",
+      "unit": "sha256",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\protocol.json",
+      "locator": "/archive_sha256",
+      "quote": "\"archive_sha256\": \"461ae7329f15a3e35f8184d2dac24b990f34fdf12f366ca4062d8e6638cd08dc\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Choice order is fixed (not shuffled per run) for all three loop depths.",
+      "zh": "三个循环深度的选项顺序都是固定的（未逐次打乱）。",
+      "value": "fixed choice order",
+      "unit": "",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\2x-q4\\package-verification.json",
+      "locator": "/gpqa_full_strength/test",
+      "quote": "GPQA Diamond, fixed choice order, aligned by question ID",
+      "confidence": "measured"
+    },
+    {
+      "claim": "An oracle depth router that knew each answer could reach at most 100/198, i.e. +19 over the single pass.",
+      "zh": "若知道每题答案的事后门控最多可到 100/198，即比单遍多 19 题。",
+      "value": {
+        "upper_bound_correct": 100,
+        "total": 198,
+        "gain": 19
+      },
+      "unit": "items",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 一, '哪些题值得循环？' (line 18)",
+      "quote": "知道每题答案之后再选的事后上限为 100/198",
+      "confidence": "derived"
+    },
+    {
+      "claim": "A depth gate must satisfy r_minus < 0.543 * r_plus to beat the single pass, given 19 gained and 35 lost.",
+      "zh": "在得 19 题、失 35 题的情况下，门控须满足 r₋ < 0.543×r₊ 才能胜过单遍。",
+      "value": 0.543,
+      "unit": "ratio",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 一, '哪些题值得循环？' (line 18)",
+      "quote": "要优于单遍，须 r₋ < 0.543r₊",
+      "confidence": "derived"
+    },
+    {
+      "claim": "On one MSW v2.11.0 bug fix both single-pass and fixed 3x pass 6 of 6 Vitest tests.",
+      "zh": "在一个 MSW v2.11.0 修复样例上，单遍与固定 3× 都通过 6/6 个 Vitest 测试。",
+      "value": {
+        "single": "6/6",
+        "loop3x": "6/6"
+      },
+      "unit": "tests",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\3x-q4\\README.md",
+      "locator": "section 'Code repair / 代码修复', table (lines 57-59)",
+      "quote": "| Vitest tests passed / 测试通过 | 6/6 | 6/6 |",
+      "confidence": "stated"
+    },
+    {
+      "claim": "The fixed 3x loop emits 8,557 output tokens versus 8,888 for the single pass: 331 fewer (3.72%).",
+      "zh": "固定 3× 输出 8,557 token，单遍 8,888，少 331 个（3.72%）。",
+      "value": {
+        "loop3x": 8557,
+        "single": 8888,
+        "fewer": 331,
+        "pct_fewer": 3.72
+      },
+      "unit": "tokens",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\3x-q4\\README.md",
+      "locator": "section 'Code repair / 代码修复' (line 34, table line 60)",
+      "quote": "三遍生成 **8,557** 个 token，单遍为 **8,888**，少 **331 个（3.7%）**",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Generation time was 88.25 s (single) vs 87.76 s (3x); decode rate 100.7 vs 97.5 tok/s.",
+      "zh": "生成用时单遍 88.25 秒、3× 87.76 秒；速度 100.7 与 97.5 tok/s。",
+      "value": {
+        "single_seconds": 88.25,
+        "loop3x_seconds": 87.76,
+        "single_tok_per_s": 100.7,
+        "loop3x_tok_per_s": 97.5
+      },
+      "unit": "",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\3x-q4\\README.md",
+      "locator": "table rows 'Generation time' and 'Decode rate' (lines 61-62)",
+      "quote": "| Generation time / 生成用时 | 88.25 s | 87.76 s |",
+      "confidence": "stated"
+    },
+    {
+      "claim": "The MSW comparison used 1,056 input tokens, 128K context, greedy decoding, an 8,192-token reasoning budget, MTP drafting at depth 2, one run per model.",
+      "zh": "MSW 对照条件：输入 1,056 token、128K 上下文、贪心解码、8,192 token 思考预算、MTP 草稿深度 2、每组各跑一次。",
+      "value": {
+        "input_tokens": 1056,
+        "context": 131072,
+        "reasoning_budget": 8192,
+        "mtp_depth": 2,
+        "runs_per_model": 1
+      },
+      "unit": "",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\3x-q4\\README.md",
+      "locator": "paragraph below the table (line 64)",
+      "quote": "with the same Q4_K_M weights, 1,056-token input and 128K context window",
+      "confidence": "stated"
+    },
+    {
+      "claim": "The 3x fix added a single executable line, this.resolverIterator.return?.().",
+      "zh": "3× 的修复只加了一行可执行代码 this.resolverIterator.return?.()。",
+      "value": "this.resolverIterator.return?.()",
+      "unit": "",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\3x-q4\\README.md",
+      "locator": "section 'Code repair / 代码修复' (line 53)",
+      "quote": "The 3× fix added one executable line, `this.resolverIterator.return?.()`",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Fixed-prefix MTP first-hop agreement is 278/404 (68.81%) for the single pass.",
+      "zh": "固定前缀 MTP 首跳一致率为单遍 278/404（68.81%）。",
+      "value": {
+        "matches": 278,
+        "positions": 404,
+        "pct": 68.81
+      },
+      "unit": "positions",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\1x.jsonl",
+      "locator": "kind == hop rows: draft == target; n = 404",
+      "quote": "\"kind\":\"hop\",\"p\":8",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Fixed-prefix MTP first-hop agreement is 277/404 (68.56%) for the 2x trunk.",
+      "zh": "固定前缀 MTP 首跳一致率为 2× 主干 277/404（68.56%）。",
+      "value": {
+        "matches": 277,
+        "positions": 404,
+        "pct": 68.56
+      },
+      "unit": "positions",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\2x.jsonl",
+      "locator": "kind == hop rows: draft == target; n = 404",
+      "quote": "\"kind\":\"hop\",\"p\":8",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Sorting 404 positions by the draft head's top-2 logit margin and splitting into four groups of 101 gives hits of 37, 58, 82 and 101.",
+      "zh": "按草稿头前两名 logit 差值升序把 404 个位置分成四组各 101 个，命中数为 37、58、82、101。",
+      "value": [
+        37,
+        58,
+        82,
+        101
+      ],
+      "unit": "positions",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\1x.jsonl",
+      "locator": "sorted by draft_margin, four chunks of 101",
+      "quote": "\"draft_margin\":0.266143798828125",
+      "confidence": "derived"
+    },
+    {
+      "claim": "The lowest-margin quartile contains 64 of the 126 first-hop errors (50.79%).",
+      "zh": "最低分差四分位包含 126 次首跳错误中的 64 次（50.79%）。",
+      "value": {
+        "errors_in_lowest_quartile": 64,
+        "total_errors": 126,
+        "share_pct": 50.79
+      },
+      "unit": "errors",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\1x.jsonl",
+      "locator": "same quartile split; errors = draft != target",
+      "quote": "\"draft\":13,\"draft_margin\":0.266143798828125",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Under the 2x trunk's own margin ranking the four quartiles hit 43, 53, 81 and 100.",
+      "zh": "按 2× 自身分差排序时四组命中 43、53、81、100。",
+      "value": [
+        43,
+        53,
+        81,
+        100
+      ],
+      "unit": "positions",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\2x.jsonl",
+      "locator": "sorted by draft_margin, four chunks of 101",
+      "quote": "\"draft_margin\"",
+      "confidence": "derived"
+    },
+    {
+      "claim": "The two target models pick the same top-1 token at 344 of 404 positions; on that subset the draft hits 261 (1x) and 260 (2x).",
+      "zh": "两个目标模型在 344/404 个位置首选相同；该子集上草稿命中分别为 261（1×）与 260（2×）。",
+      "value": {
+        "subset_positions": 344,
+        "single_matches": 261,
+        "double_matches": 260
+      },
+      "unit": "positions",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\summary.json",
+      "locator": "/common_target_subset",
+      "quote": "\"positions\": 344,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "27 positions are hit only by 1x and 26 only by 2x; the hit-rate difference is -0.25 percentage points.",
+      "zh": "仅 1× 命中 27 个位置，仅 2× 命中 26 个；命中率差为 −0.25 个百分点。",
+      "value": {
+        "only_single": 27,
+        "only_double": 26,
+        "delta_pp": -0.25
+      },
+      "unit": "positions",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\summary.json",
+      "locator": "/paired_first_hop",
+      "quote": "\"only_single\": 27,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The exploratory 95% bootstrap interval for the first-hop delta (resampling the 12 passages 20,000 times) is -3.14 to +2.49 percentage points.",
+      "zh": "首跳差值的探索性 95% 自助区间（按 12 段文本重抽 20,000 次）为 −3.14 至 +2.49 个百分点。",
+      "value": {
+        "ci_low_pp": -3.14,
+        "ci_high_pp": 2.49,
+        "resamples": 20000
+      },
+      "unit": "percentage points",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\summary.json",
+      "locator": "/paired_first_hop/delta_ci_by_resampled_passage",
+      "quote": "\"delta_ci_by_resampled_passage\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Per-position versus four-at-once validation agree on the target top-1 at 44/48 (1x) and 47/48 (2x).",
+      "zh": "逐位置与四位置批量验证的目标首选一致数为 44/48（1×）与 47/48（2×）。",
+      "value": {
+        "single": "44/48",
+        "double": "47/48"
+      },
+      "unit": "positions",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\summary.json",
+      "locator": "/1/batch/top1_agree and /2/batch/top1_agree (positions 48)",
+      "quote": "\"top1_agree\": 44,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Median relative L2 difference between per-position and batched full-vocabulary scores is 5.56% (1x) and 6.03% (2x).",
+      "zh": "逐位置与批量全词表分数的相对 L2 差中位数为 5.56%（1×）与 6.03%（2×）。",
+      "value": {
+        "single_pct": 5.56,
+        "double_pct": 6.03
+      },
+      "unit": "%",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\summary.json",
+      "locator": "/1/batch/relative_l2_median and /2/batch/relative_l2_median",
+      "quote": "\"relative_l2_median\": 0.05560479232863254",
+      "confidence": "measured"
+    },
+    {
+      "claim": "After partial rejection and replay, target top-1 matches clean replay 9/10 times (1x) and 12/12 (2x).",
+      "zh": "部分拒绝与回退后，目标首选与干净重放一致为 9/10（1×）与 12/12（2×）。",
+      "value": {
+        "single": "9/10",
+        "double": "12/12"
+      },
+      "unit": "cases",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\summary.json",
+      "locator": "/1/rollback/top1_agree and /2/rollback/top1_agree",
+      "quote": "\"top1_agree\": 9,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "After rollback the next draft top-1 matches clean replay 10/10 (1x) and 10/12 (2x).",
+      "zh": "回退后下一次草稿首选与干净重放一致为 10/10（1×）与 10/12（2×）。",
+      "value": {
+        "single": "10/10",
+        "double": "10/12"
+      },
+      "unit": "cases",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\summary.json",
+      "locator": "/1/after_rollback_MTP_agree and /2/after_rollback_MTP_agree",
+      "quote": "\"after_rollback_MTP_agree\": 10,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "In the 2x trunk the middle two residual streams are amplified through the repeated block: 2.135x and 1.923x from layer 19 to the first pass output at layer 23.",
+      "zh": "在 2× 主干中，中间两路残差经过重复段被明显放大：第 19 层到第 23 层首遍出口为 2.135× 与 1.923×。",
+      "value": {
+        "stream1": 1.093,
+        "stream2": 2.135,
+        "stream3": 1.923,
+        "stream4": 1.0
+      },
+      "unit": "ratio",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\summary.json",
+      "locator": "/streams/entry_19_to_first_23/median_rms_ratio",
+      "quote": "\"median_rms_ratio\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "By layer 39 the four streams' scale gap narrows to about 7% (ratios 0.995 / 1.067 / 1.036 / 0.989) but direction still changes (cosine 0.959 / 0.978 / 0.968 / 0.983).",
+      "zh": "到第 39 层四路尺度差缩到约 7%（比值 0.995/1.067/1.036/0.989），但方向仍有变化（余弦 0.959/0.978/0.968/0.983）。",
+      "value": {
+        "rms_ratio": [
+          0.9945,
+          1.0669,
+          1.0359,
+          0.9893
+        ],
+        "cosine": [
+          0.9595,
+          0.978,
+          0.9675,
+          0.9831
+        ]
+      },
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\summary.json",
+      "locator": "/streams/single39_to_double39",
+      "quote": "\"median_cosine\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "First-pass output at layer 23 is bit-identical between 1x and 2x (RMS ratio 1.0, cosine 1.0).",
+      "zh": "第 23 层首遍出口在 1× 与 2× 之间逐位相同（RMS 比 1.0、余弦 1.0）。",
+      "value": {
+        "rms_ratio": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "cosine": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\summary.json",
+      "locator": "/streams/single23_to_double_first23",
+      "quote": "\"median_rms_ratio\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "If only the lowest quartile triggers, the expected extra committed tokens per round is 0.1584 * u.",
+      "zh": "若只触发最低四分位，每轮期望多提交 0.1584×u 个 token。",
+      "value": 0.1584,
+      "unit": "tokens/round",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 三, second paragraph (line 41)",
+      "quote": "平均多提交 Δm = (64/404)u ≈ 0.1584u 个 token/轮",
+      "confidence": "derived"
+    },
+    {
+      "claim": "At R/m = 13.223 ms/token and c = 0.50 ms/round, break-even needs more than 23.9% of those 64 errors recovered (at least 16).",
+      "zh": "以 R/m=13.223 ms/token、c=0.50 ms/轮计，回本需挽回这 64 次错误中的 23.9% 以上（至少 16 次）。",
+      "value": {
+        "recovery_pct_needed": 23.9,
+        "cases_needed": 16
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\Qwen4循环与MTP工程核算.md",
+      "locator": "section 三, third paragraph (line 43)",
+      "quote": "需挽回超过 **23.9%** 的这 64 次错误，即至少 **16 次**",
+      "confidence": "derived"
+    },
+    {
+      "claim": "The fixed-prefix probe covers 12 passages and 404 scored positions (skipping the first 8 of each passage).",
+      "zh": "固定前缀探针覆盖 12 段文本、404 个计分位置（每段跳过前 8 个）。",
+      "value": {
+        "passages": 12,
+        "scored_positions": 404,
+        "skipped_per_passage": 8
+      },
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\固定前缀诊断.md",
+      "locator": "section '草稿第一跳' (line 7)",
+      "quote": "12 段固定的中英文文本、数学和代码共有 404 个计分位置",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Fixed-prefix probe limits: context 256, logical and physical batch 64, verification width 4, target recurrence rollback window 3.",
+      "zh": "固定前缀探针设置：上下文 256、逻辑与物理 batch 上限 64、验证宽度 4、目标递推回退窗口 3。",
+      "value": {
+        "context": 256,
+        "batch": 64,
+        "verify_width": 4,
+        "rollback_window": 3
+      },
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\固定前缀诊断.md",
+      "locator": "section '复核' (line 45)",
+      "quote": "上下文上限为 256，逻辑和物理 batch 上限均为 64，验证宽度 4，目标的递推状态回退窗口为 3",
+      "confidence": "stated"
+    },
+    {
+      "claim": "With the half-strength target and MTP depth 3, 35 of 48 proposed draft tokens were accepted.",
+      "zh": "半强度目标配 MTP 深度 3 时，48 个草稿 token 中接受 35 个。",
+      "value": {
+        "accepted": 35,
+        "proposed": 48
+      },
+      "unit": "tokens",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\writeback-smoke.json",
+      "locator": "/draft_summary",
+      "quote": "\"accepted\": 35,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Turning MTP off produced identical output token ids on all three smoke prompts (3, 3 and 48 tokens).",
+      "zh": "关闭 MTP 后三个冒烟提示的输出 token id 完全一致（3、3、48 个 token）。",
+      "value": {
+        "token_counts": [
+          3,
+          3,
+          48
+        ],
+        "identical": true
+      },
+      "unit": "tokens",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\writeback-smoke.json",
+      "locator": "/half_strength_paired/*/token_ids_identical",
+      "quote": "\"token_ids_identical\": true",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The half-strength smoke target answered 42 and Tokyo, and truncated the counting task at the 48-token cap.",
+      "zh": "半强度冒烟目标答出 42 与 Tokyo，计数任务在 48 token 上限处被截断。",
+      "value": {
+        "answers": [
+          "42",
+          "Tokyo",
+          "1, 2, 3, ... 14, 1"
+        ],
+        "cap": 48
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\writeback-smoke.json",
+      "locator": "/runs/half_mtp3/rows[*].content, /settings/max_new_tokens",
+      "quote": "\"content\": \"1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 1\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Writeback smoke settings: greedy, seed 42, cold prompt, 1024 context, 48 new tokens, reasoning off, max_parallel 1.",
+      "zh": "写回冒烟设置：贪心、seed 42、冷提示、1024 上下文、48 新 token、关闭思考、单并发。",
+      "value": {
+        "greedy": true,
+        "seed": 42,
+        "cold_prompt": true,
+        "context": 1024,
+        "max_new_tokens": 48,
+        "reasoning": "off",
+        "max_parallel": 1
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\writeback-smoke.json",
+      "locator": "/settings",
+      "quote": "\"max_new_tokens\": 48,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Runtime log lines confirm the 2-pass schedule and the standalone MTP head reusing the original draft graph.",
+      "zh": "运行日志确认 2 遍调度，且独立 MTP 头复用原生草稿图。",
+      "value": "standalone MTP head uses the original draft graph",
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\writeback-smoke.json",
+      "locator": "/runs/half_mtp3/trace",
+      "quote": "Qwen4 loop: standalone MTP head uses the original draft graph",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Smoke weights are Q4_K_M at revision 1397301... with target sha256 064e8f1c... and draft-head sha256 f77f3514...",
+      "zh": "冒烟所用 Q4_K_M 权重固定于 1397301…，主干 sha256 为 064e8f1c…、草稿头 f77f3514…",
+      "value": {
+        "revision": "139730111990ae9f6dee8c4660d15a3b7a127c95",
+        "target_sha256": "064e8f1ca0dd253ca8e6ee0120824aec43c005163654e69f7f770bf640197dea",
+        "draft_sha256": "f77f351497d0f9143b8164a20170468715b77265370f75b5bc06e08c78e54330"
+      },
+      "unit": "sha256",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\2x-q4\\package-verification.json",
+      "locator": "/files",
+      "quote": "\"sha256\": \"064e8f1ca0dd253ca8e6ee0120824aec43c005163654e69f7f770bf640197dea\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Target GGUF is 36,007,915,136 B and the MTP head is 1,288,913,120 B.",
+      "zh": "主干 GGUF 为 36,007,915,136 字节，MTP 头为 1,288,913,120 字节。",
+      "value": {
+        "target_bytes": 36007915136,
+        "draft_bytes": 1288913120
+      },
+      "unit": "bytes",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\2x-q4\\package-verification.json",
+      "locator": "/files/*/bytes",
+      "quote": "\"bytes\": 36007915136,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Image probe 'digits' (rendered 42) is answered 42 by 1x, 2x and 3x alike.",
+      "zh": "图像探针 digits（画面 42）在 1×、2×、3× 上都答 42。",
+      "value": {
+        "1x": "42",
+        "2x": "42",
+        "3x": "42"
+      },
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-image-smoke\\2x.json",
+      "locator": "/questions/digits/content (same in 1x.json and 3x.json)",
+      "quote": "\"content\": \"42\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Image probe 'digits_alt' (rendered 37) is answered 31 by all three variants, so the check fails everywhere.",
+      "zh": "图像探针 digits_alt（画面 37）在三个变体上都答 31，检查全部失败。",
+      "value": {
+        "1x": "31",
+        "2x": "31",
+        "3x": "31",
+        "expected": "37",
+        "check": "mentions_37"
+      },
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-image-smoke\\2x.json",
+      "locator": "/questions/digits_alt/content and /image_checks/digits_alt_answer",
+      "quote": "\"content\": \"31\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Image probe 'shapes' is answered correctly by all three variants (red circle, blue square, green triangle).",
+      "zh": "图像探针 shapes 在三个变体上都答对（红圆、蓝方、绿三角）。",
+      "value": {
+        "1x": "Red circle / Blue square / Green triangle",
+        "2x": "Red circle / Blue square / Green triangle",
+        "3x": "Red circle. / Blue square. / Green triangle."
+      },
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-image-smoke\\3x.json",
+      "locator": "/questions/shapes/content and /image_checks/shapes_answer",
+      "quote": "\"content\": \"Red circle.\\nBlue square.\\nGreen triangle.\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The text-in-image probe (rendered 'QWEN4 37') is present only in the 2x run and is transcribed exactly as QWEN4 37.",
+      "zh": "图内文字探针（画面 QWEN4 37）只在 2× 运行中存在，并逐字转写为 QWEN4 37。",
+      "value": {
+        "answer": "QWEN4 37",
+        "checks": {
+          "mentions_qwen4": true,
+          "mentions_37": true
+        }
+      },
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-image-smoke\\2x.json",
+      "locator": "/questions/text/content and /image_checks/text_answer",
+      "quote": "\"content\": \"QWEN4 37\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The text-only control question returns Tokyo in all three variants.",
+      "zh": "纯文本对照题在三个变体上都返回 Tokyo。",
+      "value": {
+        "1x": "Tokyo",
+        "2x": "Tokyo",
+        "3x": "Tokyo"
+      },
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-image-smoke\\1x.json",
+      "locator": "/text_control",
+      "quote": "\"mentions_tokyo\": true",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Image protocol: 2048 context, temperature 0, seed 42, reasoning off, single request.",
+      "zh": "图像协议：2048 上下文、temperature 0、seed 42、关闭思考、单请求。",
+      "value": {
+        "context": 2048,
+        "temperature": 0,
+        "seed": 42,
+        "reasoning_effort": "off"
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\verify_image.py",
+      "locator": "ask(): payload temperature 0, seed 42, chat_template_kwargs reasoning_effort off; context set by image_matrix.py --context 2048",
+      "quote": "\"temperature\": 0,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The vision projector actually used is mmproj-Qwen4-35B-A3B-BF16.gguf, 902,822,368 bytes, sha256 1beaf1fe78ba5a6adfbcf3dd58e40997562f015bb1c126253d55fd11f4d186ab.",
+      "zh": "实际使用的视觉投影器为 mmproj-Qwen4-35B-A3B-BF16.gguf，902,822,368 字节，sha256 为 1beaf1fe78ba5a6adfbcf3dd58e40997562f015bb1c126253d55fd11f4d186ab。",
+      "value": {
+        "file": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+        "bytes": 902822368,
+        "sha256": "1beaf1fe78ba5a6adfbcf3dd58e40997562f015bb1c126253d55fd11f4d186ab"
+      },
+      "unit": "sha256",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\ggml-org-Q4_K_M\\mmproj-Qwen4-35B-A3B-BF16.gguf",
+      "locator": "recomputed with Get-FileHash -Algorithm SHA256",
+      "quote": "1beaf1fe78ba5a6adfbcf3dd58e40997562f015bb1c126253d55fd11f4d186ab",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Prompt token counts for the image probes are 238 (digits), 238 (digits_alt), 268 (shapes) and 259 (text).",
+      "zh": "图像探针的提示 token 数为 238（digits）、238（digits_alt）、268（shapes）、259（text）。",
+      "value": {
+        "digits": 238,
+        "digits_alt": 238,
+        "shapes": 268,
+        "text": 259
+      },
+      "unit": "tokens",
+      "source": "D:\\train\\runs\\qwen4-image-smoke\\2x.json",
+      "locator": "/questions/*/usage/prompt_tokens",
+      "quote": "\"prompt_tokens\": 238,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The image probes used fixture PNG files whose sha256 values are recorded per asset.",
+      "zh": "图像探针使用固定 PNG，素材逐个记录了 sha256。",
+      "value": {
+        "digits": "6eb4b4b0...9daf",
+        "digits_alt": "a3e6c3b8...2c6d",
+        "shapes": "1c477dcd...78f9",
+        "text": "4e6b4d94...d306"
+      },
+      "unit": "sha256",
+      "source": "D:\\train\\runs\\qwen4-image-smoke\\2x.json",
+      "locator": "/images/*/sha256",
+      "quote": "\"sha256\": \"6eb4b4b079bdcf5d0be4b14edd5c688ee2ca724a0e251bf253e30b188c9d9daf\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The image runs on disk are named 1x.json, 2x.json and 3x.json, not the 2x-q4.json / 3x-q4.json / 2x-q4-baseline.json names the merge script expects.",
+      "zh": "磁盘上的图像运行文件名为 1x.json、2x.json、3x.json，而不是合并脚本预期的 2x-q4.json / 3x-q4.json / 2x-q4-baseline.json。",
+      "value": {
+        "present": [
+          "1x.json",
+          "2x.json",
+          "3x.json"
+        ],
+        "expected_by_image_matrix": [
+          "2x-q4.json",
+          "3x-q4.json",
+          "2x-q4-baseline.json"
+        ]
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\image_matrix.py",
+      "locator": "CONFIGS and the merge loop `for label in (\"2x-q4\", \"3x-q4\", \"2x-q4-baseline\")`",
+      "quote": "for label in (\"2x-q4\", \"3x-q4\", \"2x-q4-baseline\"):",
+      "confidence": "measured"
+    },
+    {
+      "claim": "No merged image-input-smoke.json record exists locally, so the mmproj sha256 and protocol block were never written to disk.",
+      "zh": "本地不存在合并后的 image-input-smoke.json，因此 mmproj 的 sha256 与协议块从未落盘。",
+      "value": "image-input-smoke.json absent",
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\image_matrix.py",
+      "locator": "record is written to RUNS / 'image-input-smoke.json'; that file is absent from the run directory",
+      "quote": "(RUNS / \"image-input-smoke.json\").write_text(",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The image runs verify the loop schedule from the container log (2 passes / 3 passes over layers 20..23) and that the projector loaded.",
+      "zh": "图像运行从容器日志确认循环调度（20..23 层 2 遍 / 3 遍）以及投影器已加载。",
+      "value": {
+        "loop_schedule_verified": true,
+        "projector_loaded": true
+      },
+      "unit": "bool",
+      "source": "D:\\train\\runs\\qwen4-image-smoke\\3x.json",
+      "locator": "/loop_schedule_verified, /projector_loaded, /execution",
+      "quote": "Qwen4 loop: 3 passes over layers 20..23, 48 graph steps, 48 independent cache addresses, 40 parameter layers",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Image-run timing fields are not usable as latency evidence: the digits probe starts cold (cache_n 0) and some probes reuse 13 cached tokens.",
+      "zh": "图像运行的计时字段不能用作延迟证据：digits 探针为冷启动（cache_n 0），部分探针复用了 13 个缓存 token。",
+      "value": {
+        "digits_cache_n": 0,
+        "digits_alt_cache_n": 13,
+        "shapes_cache_n": 13
+      },
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-image-smoke\\2x.json",
+      "locator": "/questions/*/timings/cache_n",
+      "quote": "\"cache_n\": 13,",
+      "confidence": "derived"
+    },
+    {
+      "claim": "SLH repeats layers 9-24 (1-based) of the 32-layer Qwen3.5-4B trunk, i.e. 0-based 8..23, for 48 layer steps per token.",
+      "zh": "SLH 在 32 层 Qwen3.5-4B 上重复第 9–24 层（1 起）即 0 起 8..23，每 token 共 48 个层步骤。",
+      "value": {
+        "layers_1based": "9-24",
+        "layers_0based": "8..23",
+        "layer_steps": 48
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\Looped研究计划.md",
+      "locator": "intro paragraph (line 5)",
+      "quote": "中间 16 层共用底座权重，一次前向共执行 48 层次",
+      "confidence": "stated"
+    },
+    {
+      "claim": "The repeated block contains 12 Gated DeltaNet layers and 4 GQA layers out of the model's 8 GQA layers.",
+      "zh": "重复段含 12 个 GDN 层与 4 个 GQA 层；整个模型共有 8 个 GQA 层。",
+      "value": {
+        "gdn_in_block": 12,
+        "gqa_in_block": 4,
+        "gqa_total": 8
+      },
+      "unit": "layers",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '结构与成本' (line 7)",
+      "quote": "32 层中的第 9 至 24 层执行两遍，额外包含 4 个 GQA 层和 12 个 Gated DeltaNet（GDN）层。全模型原有 8 个 GQA 层。",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Each new GQA layer costs 2 tensors x 4 KV heads x 256 dims x 2 bytes = 4096 B per token.",
+      "zh": "每个新增 GQA 层每 token 占 2 张量×4 个 KV 头×256 维×2 字节 = 4096 字节。",
+      "value": 4096,
+      "unit": "bytes/token/layer",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '结构与成本' (line 14)",
+      "quote": "2 个张量 × 4 个 KV 头 × 256 维 × 2 字节 = 4096 字节",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Sharing the first pass's KV across the 4 core layers saves 16 KiB per token.",
+      "zh": "4 个核心层共享首轮 KV 可节约每 token 16 KiB。",
+      "value": 16384,
+      "unit": "bytes/token",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '结构与成本' (line 14)",
+      "quote": "共享 4 层共节约 16 KiB/token",
+      "confidence": "derived"
+    },
+    {
+      "claim": "At 8192 tokens the first-pass GQA KV is 256 MiB, two separate copies 384 MiB, shared 256 MiB (128 MiB saved).",
+      "zh": "8192 token 时首轮 GQA KV 为 256 MiB，两轮各存 384 MiB，共享为 256 MiB（省 128 MiB）。",
+      "value": {
+        "first_pass": "256 MiB",
+        "separate": "384 MiB",
+        "shared": "256 MiB",
+        "saved": "128 MiB"
+      },
+      "unit": "MiB",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '结构与成本', table row 8,192 (line 11)",
+      "quote": "| 8,192 | 256 MiB | 384 MiB | 256 MiB | 128 MiB |",
+      "confidence": "stated"
+    },
+    {
+      "claim": "At 16384 tokens the first-pass GQA KV is 512 MiB, two separate copies 768 MiB, shared 512 MiB (256 MiB saved).",
+      "zh": "16384 token 时首轮 GQA KV 为 512 MiB，两轮各存 768 MiB，共享为 512 MiB（省 256 MiB）。",
+      "value": {
+        "first_pass": "512 MiB",
+        "separate": "768 MiB",
+        "shared": "512 MiB",
+        "saved": "256 MiB"
+      },
+      "unit": "MiB",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '结构与成本', table row 16,384 (line 12)",
+      "quote": "| 16,384 | 512 MiB | 768 MiB | 512 MiB | 256 MiB |",
+      "confidence": "stated"
+    },
+    {
+      "claim": "The second-pass GDN state is 12 recursive states (12 x 32 x 128 x 128 x 2 B) plus convolution states, totalling 12.75 MiB.",
+      "zh": "第二遍 GDN 状态为 12 个递推状态（12×32×128×128×2 字节）加卷积状态，合计 12.75 MiB。",
+      "value": {
+        "recursive_bytes": 12582912,
+        "conv_bytes": 786432,
+        "total_mib": 12.75
+      },
+      "unit": "MiB",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '结构与成本' (line 14)",
+      "quote": "12 层递归状态为 12 × 32 × 128 × 128 × 2 字节，卷积状态为 12 × (2 × 16 × 128 + 32 × 128) × 4 × 2 字节，合计 **12.75 MiB**",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Measured second-pass KV is 262,144 bytes with independent KV and 0 bytes with shared KV at 16 tokens and gamma=0.7.",
+      "zh": "16 token、γ=0.7 时实测第二遍 KV 为独立 262,144 字节、共享 0 字节。",
+      "value": {
+        "independent_bytes": 262144,
+        "shared_bytes": 0
+      },
+      "unit": "bytes",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '本机验证' (line 30)",
+      "quote": "16 token 的独立第二轮 K/V 实测为 262,144 字节，共享配置为 0 字节",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Each SwiGLU FFN layer needs 6 x 2560 x 9216 = 141,557,760 FLOP per token.",
+      "zh": "每个 SwiGLU FFN 层每 token 需 6×2560×9216 = 141,557,760 FLOP。",
+      "value": 141557760,
+      "unit": "FLOP/token/layer",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '结构与成本' (line 16)",
+      "quote": "6 × 2560 × 9216 = 141,557,760 FLOP",
+      "confidence": "derived"
+    },
+    {
+      "claim": "FFN-only forward cost is 4.530 GFLOP/token for one pass and 6.795 GFLOP/token for a dense double pass (1.50x).",
+      "zh": "仅计 FFN 的前向为单遍 4.530 GFLOP/token、稠密双遍 6.795 GFLOP/token（1.50×）。",
+      "value": {
+        "single": 4.53,
+        "dense_double": 6.795,
+        "ratio": 1.5
+      },
+      "unit": "GFLOP/token",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '结构与成本', table (lines 18-22)",
+      "quote": "| 稠密双循环 | 6.795 | 1.50 |",
+      "confidence": "derived"
+    },
+    {
+      "claim": "With a 40% second-pass FFN pass rate the FFN-only cost is 5.436 GFLOP/token (1.20x).",
+      "zh": "第二轮 FFN 通过率 40% 时仅计 FFN 为 5.436 GFLOP/token（1.20×）。",
+      "value": {
+        "gflop": 5.436,
+        "ratio": 1.2
+      },
+      "unit": "GFLOP/token",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '结构与成本', table row '双循环，第二轮通过率 40%' (line 21)",
+      "quote": "| 双循环，第二轮通过率 40% | 5.436 | 1.20 |",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Each SLH group trains on the same 512 examples (256 math + 256 code) for 80,282 input+answer tokens, 38,773 supervised, 128 updates.",
+      "zh": "每组在同一 512 条样本（256 数学 + 256 代码）上训练，共 80,282 个输入与回答 token，其中 38,773 个计入损失，更新 128 次。",
+      "value": {
+        "examples": 512,
+        "train_tokens": 80282,
+        "supervised_tokens": 38773,
+        "updates": 128
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\manifest.json",
+      "locator": "/train_examples, /train_tokens, /supervised_tokens, /training",
+      "quote": "\"train_tokens\": 80282,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The optimizer is AdamW with lr 2e-4, weight decay 0, gradient clip 1.0, accumulation 4, one epoch, seed 2601204.",
+      "zh": "优化器为 AdamW，学习率 2e-4、权重衰减 0、梯度裁剪 1.0、累积 4、训练一遍、种子 2601204。",
+      "value": {
+        "optimizer": "AdamW",
+        "lr": 0.0002,
+        "weight_decay": 0.0,
+        "grad_clip": 1.0,
+        "accumulation": 4,
+        "epochs": 1,
+        "seed": 2601204
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\manifest.json",
+      "locator": "/training",
+      "quote": "\"optimizer\": \"AdamW\",",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Evaluation uses 136 frozen items: 64 math, 64 code and 8 long-document retrieval items (4 at 8K, 4 at 16K).",
+      "zh": "评测使用 136 道冻结题：64 数学、64 代码、8 篇长文检索（8K 四篇、16K 四篇）。",
+      "value": {
+        "total": 136,
+        "math": 64,
+        "code": 64,
+        "retrieve": 8
+      },
+      "unit": "items",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\manifest.json",
+      "locator": "/eval_examples plus the prediction directories",
+      "quote": "\"eval_examples\": 136,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Generation caps are 224 tokens for math, 256 for code and 64 for retrieval, all greedy.",
+      "zh": "生成上限为数学 224、代码 256、检索 64，全部贪心解码。",
+      "value": {
+        "math": 224,
+        "code": 256,
+        "retrieve": 64,
+        "selection": "greedy"
+      },
+      "unit": "tokens",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\manifest.json",
+      "locator": "/generation",
+      "quote": "\"retrieve\": 64,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The base checkpoint is Qwen3.5-4B revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a with both shards hash-checked.",
+      "zh": "底座为 Qwen3.5-4B 修订 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a，两个分片均已核对哈希。",
+      "value": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "unit": "revision",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\environment.json",
+      "locator": "/base_revision",
+      "quote": "\"base_revision\": \"851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Environment: RTX 5090 Laptop 24 GB, torch 2.11.0+cu128, transformers 5.6.0, FLA 0.6.0, peft 0.18.1.",
+      "zh": "环境为 RTX 5090 Laptop 24 GB，torch 2.11.0+cu128、transformers 5.6.0、FLA 0.6.0、peft 0.18.1。",
+      "value": {
+        "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+        "torch": "2.11.0+cu128",
+        "transformers": "5.6.0",
+        "fla": "0.6.0",
+        "peft": "0.18.1"
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\environment.json",
+      "locator": "/device_name_sm_memory_driver, /packages",
+      "quote": "\"torch\": \"2.11.0+cu128\",",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Group A (single pass + rank-8 LoRA) scores 49/64 math, 29/64 code, 0/8 retrieval, 8/8 on the numeric-order diagnostic.",
+      "zh": "A 组（单遍 + rank-8 LoRA）为数学 49/64、代码 29/64、检索主口径 0/8、数值顺序诊断 8/8。",
+      "value": {
+        "math": 49,
+        "code": 29,
+        "retrieve": 0,
+        "numeric_diagnostic": 8
+      },
+      "unit": "items",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\扩展对照.md",
+      "locator": "table rows 7-8, column 'A 单遍'; recomputed from ab_v1/A/predictions (136 files)",
+      "quote": "| GSM8K 数学 | 64 | 49（10／12） | 55（5／1） | 51 | 52（4／3） | 53（2／0） |",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Group B (independent KV) scores 55/64 math, 33/64 code, 0/8 retrieval, 8/8 numeric diagnostic.",
+      "zh": "B 组（独立 KV）为数学 55/64、代码 33/64、检索 0/8、数值顺序 8/8。",
+      "value": {
+        "math": 55,
+        "code": 33,
+        "retrieve": 0,
+        "numeric_diagnostic": 8
+      },
+      "unit": "items",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\扩展对照.md",
+      "locator": "table rows 7-8, column 'B 独立 KV'; recomputed from ab_v1/B/predictions (136 files)",
+      "quote": "| MBPP 代码 | 64 | 29（5／5） | 33（4／0） | 29 | 29（3／3） | 29（1／1） |",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Group C (shared KV, the common control) scores 51/64 math, 29/64 code, 0/8 retrieval, 8/8 numeric diagnostic.",
+      "zh": "C 组（共享 KV，共同对照）为数学 51/64、代码 29/64、检索 0/8、数值顺序 8/8。",
+      "value": {
+        "math": 51,
+        "code": 29,
+        "retrieve": 0,
+        "numeric_diagnostic": 8
+      },
+      "unit": "items",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\扩展对照.md",
+      "locator": "table rows 7-8, column 'C 共享 KV'; recomputed from ab_v1/C/predictions (136 files)",
+      "quote": "| GSM8K 数学 | 64 | 49（10／12） | 55（5／1） | 51 | 52（4／3） | 53（2／0） |",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Group E (C + 64-position window KV) scores 52/64 math, 29/64 code, 0/8 retrieval, 8/8 numeric diagnostic.",
+      "zh": "E 组（C + 64 位置窗口 KV）为数学 52/64、代码 29/64、检索 0/8、数值顺序 8/8。",
+      "value": {
+        "math": 52,
+        "code": 29,
+        "retrieve": 0,
+        "numeric_diagnostic": 8
+      },
+      "unit": "items",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\扩展对照.md",
+      "locator": "table rows 7-8, column 'E 共享+64 窗口'; recomputed from ab_v1/E/predictions (136 files)",
+      "quote": "| GSM8K 数学 | 64 | 49（10／12） | 55（5／1） | 51 | 52（4／3） | 53（2／0） |",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Group F (C + 4 idle ticks) scores 53/64 math, 29/64 code, 0/8 retrieval, 8/8 numeric diagnostic.",
+      "zh": "F 组（C + 4 拍空转）为数学 53/64、代码 29/64、检索 0/8、数值顺序 8/8。",
+      "value": {
+        "math": 53,
+        "code": 29,
+        "retrieve": 0,
+        "numeric_diagnostic": 8
+      },
+      "unit": "items",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\扩展对照.md",
+      "locator": "table rows 7-8, column 'F 空转拍'; recomputed from ab_v1/F/predictions (136 files)",
+      "quote": "| GSM8K 数学 | 64 | 49（10／12） | 55（5／1） | 51 | 52（4／3） | 53（2／0） |",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The retrieval main criterion is 0/8 in every group because models write the literal token KEY instead of the full key name.",
+      "zh": "检索主口径在各组都是 0/8，原因是模型把完整键名写成了字面量 KEY。",
+      "value": {
+        "all_groups": "0/8",
+        "cause": "literal KEY"
+      },
+      "unit": "items",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\对照结果.md",
+      "locator": "section '长文检索位置' (line 36)",
+      "quote": "检查原始输出时发现模型常把完整键名写为字面量 KEY",
+      "confidence": "stated"
+    },
+    {
+      "claim": "The post-hoc numeric-order diagnostic returns 24 six-digit numbers per group across the 8 documents, in question order.",
+      "zh": "事后数值顺序诊断在 8 篇文档上每组返回 24 个六位数，且按提问顺序。",
+      "value": {
+        "six_digit_numbers_per_group": 24,
+        "documents": 8,
+        "per_document": 3
+      },
+      "unit": "numbers",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\C\\predictions\\retrieve_austen-emma_8192.json",
+      "locator": "one representative record; scanning all 8 retrieve_*.json per group shows 3 six-digit numbers each (8 docs x 3 = 24) in all five groups",
+      "quote": "\"response\": \"KEY: 843131",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Group A vs B paired test: math 6 A-only / 12 B-only (p=0.238), code 5 / 9 (p=0.424).",
+      "zh": "A 对 B 配对检验：数学仅 A 对 6、仅 B 对 12（p=0.238），代码 5/9（p=0.424）。",
+      "value": {
+        "math": {
+          "a_only": 6,
+          "b_only": 12,
+          "p": 0.238
+        },
+        "code": {
+          "a_only": 5,
+          "b_only": 9,
+          "p": 0.424
+        }
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\scores.json",
+      "locator": "/GSM8K 数学, /MBPP 代码",
+      "quote": "\"B_only\": 12,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Group E vs C: math control-only 3 / candidate-only 4 (p=1.000); code 3 / 3 (p=1.000); retrieval identical.",
+      "zh": "E 对 C：数学仅对照对 3、仅候选对 4（p=1.000）；代码 3/3（p=1.000）；检索相同。",
+      "value": {
+        "math": {
+          "control_only": 3,
+          "candidate_only": 4,
+          "p": 1.0
+        },
+        "code": {
+          "control_only": 3,
+          "candidate_only": 3,
+          "p": 1.0
+        }
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\扩展对照.json",
+      "locator": "/paired/GSM8K 数学 E, /paired/MBPP 代码 E",
+      "quote": "\"candidate_only\": 4,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Group F vs C: math control-only 0 / candidate-only 2 (p=0.500); code 1 / 1 (p=1.000); retrieval identical.",
+      "zh": "F 对 C：数学仅对照对 0、仅候选对 2（p=0.500）；代码 1/1（p=1.000）；检索相同。",
+      "value": {
+        "math": {
+          "control_only": 0,
+          "candidate_only": 2,
+          "p": 0.5
+        },
+        "code": {
+          "control_only": 1,
+          "candidate_only": 1,
+          "p": 1.0
+        }
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\扩展对照.json",
+      "locator": "/paired/GSM8K 数学 F, /paired/MBPP 代码 F",
+      "quote": "\"candidate_only\": 2,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Group B vs C: math 1 control-only / 5 candidate-only (p=0.219), code 0 / 4 (p=0.125); pooled 1:9 gives p=0.021 but was not pre-specified.",
+      "zh": "B 对 C：数学仅对照对 1、仅候选对 5（p=0.219），代码 0/4（p=0.125）；合并 1:9 得 p=0.021，但非事先指定。",
+      "value": {
+        "math": {
+          "control_only": 1,
+          "candidate_only": 5,
+          "p": 0.219
+        },
+        "code": {
+          "control_only": 0,
+          "candidate_only": 4,
+          "p": 0.125
+        },
+        "pooled": {
+          "control_only": 1,
+          "candidate_only": 9,
+          "p": 0.021,
+          "pre_specified": false
+        }
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\扩展对照.json",
+      "locator": "/paired/GSM8K 数学 B, /paired/MBPP 代码 B",
+      "quote": "\"candidate_only\": 4,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Group A vs C: math 12 control-only / 10 candidate-only (p=0.832), code 5 / 5 (p=1.000).",
+      "zh": "A 对 C：数学仅对照对 12、仅候选对 10（p=0.832），代码 5/5（p=1.000）。",
+      "value": {
+        "math": {
+          "control_only": 12,
+          "candidate_only": 10,
+          "p": 0.832
+        },
+        "code": {
+          "control_only": 5,
+          "candidate_only": 5,
+          "p": 1.0
+        }
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\扩展对照.json",
+      "locator": "/paired/GSM8K 数学 A, /paired/MBPP 代码 A",
+      "quote": "\"candidate_only\": 10,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Trainable parameter counts are 5,406,720 (A), 5,406,721 (B, C, E) and 5,417,105 (F).",
+      "zh": "可训练参数为 A 5,406,720、B/C/E 5,406,721、F 5,417,105。",
+      "value": {
+        "A": 5406720,
+        "B": 5406721,
+        "C": 5406721,
+        "E": 5406721,
+        "F": 5417105
+      },
+      "unit": "params",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\F\\training.json",
+      "locator": "/params in each group training.json",
+      "quote": "\"params\": 5417105,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "F adds exactly 10,384 trainable parameters over C (4 x 2560 + 4 x 36).",
+      "zh": "F 比 C 恰好多 10,384 个可训练参数（4×2560 + 4×36）。",
+      "value": 10384,
+      "unit": "params",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section 'E、F 两组', F paragraph (line 80)",
+      "quote": "可训练参数比 C 多 4 × 2560 + 4 × 36 = 10,384 个",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Training wall-clock seconds are 170.36 (A), 212.58 (B), 195.17 (C), 205.04 (E) and 613.49 (F).",
+      "zh": "训练墙钟秒数为 A 170.36、B 212.58、C 195.17、E 205.04、F 613.49。",
+      "value": {
+        "A": 170.36,
+        "B": 212.58,
+        "C": 195.17,
+        "E": 205.04,
+        "F": 613.49
+      },
+      "unit": "seconds",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\F\\training.json",
+      "locator": "/seconds in each group training.json",
+      "quote": "\"seconds\": 613.4861865000566,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "F takes 3.14x the training time of C.",
+      "zh": "F 的训练时间是 C 的 3.14 倍。",
+      "value": 3.14,
+      "unit": "x",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\F\\training.json",
+      "locator": "613.49 s / 195.17 s",
+      "quote": "\"seconds\": 613.4861865000566,",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Training peak allocated memory is 8.594 (A), 8.896 (B), 8.902 (C), 8.902 (E) and 12.055 GiB (F).",
+      "zh": "训练峰值分配显存为 A 8.594、B 8.896、C 8.902、E 8.902、F 12.055 GiB。",
+      "value": {
+        "A": 8.594,
+        "B": 8.896,
+        "C": 8.902,
+        "E": 8.902,
+        "F": 12.055
+      },
+      "unit": "GiB",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\F\\training.json",
+      "locator": "/peak_gib in each group training.json",
+      "quote": "\"peak_gib\": 12.054814338684082,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "F's peak is 3.15 GiB above C's.",
+      "zh": "F 的峰值显存比 C 高 3.15 GiB。",
+      "value": 3.15,
+      "unit": "GiB",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\F\\training.json",
+      "locator": "12.055 GiB - 8.902 GiB",
+      "quote": "\"peak_gib\": 12.054814338684082,",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Interleaved decode latency is 37.18 (A), 58.67 (B), 57.42 (C), 60.54 (E) and 57.95 ms/token (F).",
+      "zh": "交错测得的解码延迟为 A 37.18、B 58.67、C 57.42、E 60.54、F 57.95 ms/token。",
+      "value": {
+        "A": 37.18,
+        "B": 58.67,
+        "C": 57.42,
+        "E": 60.54,
+        "F": 57.95
+      },
+      "unit": "ms/token",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\F\\latency.json",
+      "locator": "/decode_ms (median of 5 interleaved rounds) in each group latency.json",
+      "quote": "\"decode_ms\": 57.95,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Prefill latency for 64 input tokens is 50.60 (A), 90.20 (B), 84.21 (C), 87.53 (E) and 361.79 ms (F).",
+      "zh": "64 输入 token 的预填充为 A 50.60、B 90.20、C 84.21、E 87.53、F 361.79 毫秒。",
+      "value": {
+        "A": 50.6,
+        "B": 90.2,
+        "C": 84.21,
+        "E": 87.53,
+        "F": 361.79
+      },
+      "unit": "ms",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\F\\latency.json",
+      "locator": "/prefill_ms in each group latency.json",
+      "quote": "\"prefill_ms\": 361.79,",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Each idle tick costs about 69.4 ms of prefill; F pays 277.58 ms more than C in total.",
+      "zh": "每拍空转约增加 69.4 毫秒预填充；F 比 C 共多 277.58 毫秒。",
+      "value": {
+        "per_tick_ms": 69.4,
+        "total_ms": 277.58
+      },
+      "unit": "ms",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\F\\latency.json",
+      "locator": "361.79 - 84.21 = 277.58; /4 = 69.40",
+      "quote": "\"prefill_ms\": 361.79,",
+      "confidence": "derived"
+    },
+    {
+      "claim": "E is 3.12 ms/token slower than C (+5.43%).",
+      "zh": "E 比 C 每 token 慢 3.12 毫秒（+5.43%）。",
+      "value": {
+        "delta_ms": 3.12,
+        "delta_pct": 5.43
+      },
+      "unit": "ms/token",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\E\\latency.json",
+      "locator": "60.54 - 57.42",
+      "quote": "\"decode_ms\": 60.54,",
+      "confidence": "derived"
+    },
+    {
+      "claim": "A is 35.25% faster than C in decode latency; B is 1.25 ms/token slower than C.",
+      "zh": "A 的解码延迟比 C 低 35.25%；B 比 C 慢 1.25 毫秒/token。",
+      "value": {
+        "A_vs_C_pct": -35.25,
+        "B_vs_C_ms": 1.25
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\B\\latency.json",
+      "locator": "37.18 vs 57.42; 58.67 - 57.42",
+      "quote": "\"decode_ms\": 58.67,",
+      "confidence": "derived"
+    },
+    {
+      "claim": "D-group hard-routing adds about 9.7% decode overhead over C on random-weight 4B: 62.38 vs 56.85 ms/token.",
+      "zh": "D 组硬路由在随机权重 4B 上比 C 多约 9.7% 解码开销：62.38 对 56.85 ms/token。",
+      "value": {
+        "routed": 62.38,
+        "shared_dense": 56.85,
+        "overhead_pct": 9.7
+      },
+      "unit": "ms/token",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '端侧计时', last paragraph (line 47)",
+      "quote": "这次测得的解码延迟比共享 KV 的稠密双循环增加约 9.7%",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Random-weight single-process timings for the four paths are 36.48 / 57.74 / 56.85 / 62.38 ms/token.",
+      "zh": "随机权重下四条路径的同进程计时为 36.48 / 57.74 / 56.85 / 62.38 ms/token。",
+      "value": {
+        "native_single": 36.48,
+        "loop_independent_kv": 57.74,
+        "loop_shared_kv": 56.85,
+        "loop_shared_routed": 62.38
+      },
+      "unit": "ms/token",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '端侧计时', table (lines 40-45)",
+      "quote": "| 原生单遍 | 55.64 | 36.48 |",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Random-weight prefill for the four paths is 55.64 / 85.83 / 86.45 / 96.17 ms per 64-token segment.",
+      "zh": "随机权重下四条路径的预填充为 55.64 / 85.83 / 86.45 / 96.17 毫秒/64-token 段。",
+      "value": {
+        "native_single": 55.64,
+        "loop_independent_kv": 85.83,
+        "loop_shared_kv": 86.45,
+        "loop_shared_routed": 96.17
+      },
+      "unit": "ms",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '端侧计时', table (lines 40-45)",
+      "quote": "| 双循环，共享 KV、合成稀疏路由 | 96.17 | 62.38 |",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The synthetic router passed 95 of 256 decisions, a 37.1% pass rate, giving 1.186x the single pass's FFN FLOPs.",
+      "zh": "合成路由在 256 个决策中通过 95 个（37.1%），FFN 主投影运算量为单遍的 1.186 倍。",
+      "value": {
+        "passed": 95,
+        "decisions": 256,
+        "pass_rate_pct": 37.1,
+        "flop_ratio": 1.186
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '端侧计时', last paragraph (line 47)",
+      "quote": "256 个“核心层 × 解码 token”决策中实际通过 95 个",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Final mixing coefficient tanh(gamma) is 0.015014 (B), 0.016562 (C), 0.015569 (E) and 0.016361 (F).",
+      "zh": "训练末混合系数 tanh(γ) 为 B 0.015014、C 0.016562、E 0.015569、F 0.016361。",
+      "value": {
+        "B": 0.015014,
+        "C": 0.016562,
+        "E": 0.015569,
+        "F": 0.016361
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\C\\training.json",
+      "locator": "/history[-1]/gamma per group, then tanh",
+      "quote": "\"gamma\": 0.016563644632697105",
+      "confidence": "derived"
+    },
+    {
+      "claim": "The second pass therefore mixes in at only about 1.6% weight in every double-loop group.",
+      "zh": "因此每个双循环组的第二遍只以约 1.6% 的权重混入。",
+      "value": 1.6,
+      "unit": "% weight",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '结果（2026-12-05）', '两组共同的局限' (line 106)",
+      "quote": "第二遍只以约 1.6% 的权重混入",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Mean loss over the last 32 updates is 0.565 (A), 0.702 (B), 0.699 (C), 0.702 (E) and 0.697 (F).",
+      "zh": "最后 32 次更新的平均损失为 A 0.565、B 0.702、C 0.699、E 0.702、F 0.697。",
+      "value": {
+        "A": 0.565,
+        "B": 0.702,
+        "C": 0.699,
+        "E": 0.702,
+        "F": 0.697
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\F\\training.json",
+      "locator": "mean of /history[-32:]/loss per group",
+      "quote": "\"loss\": 0.9733859300613403",
+      "confidence": "derived"
+    },
+    {
+      "claim": "A's LoRA covers all 32 layers at rank 8; B's second pass uses rank-16 LoRA plus one mixing coefficient.",
+      "zh": "A 的 LoRA 覆盖全部 32 层、秩 8；B 的第二遍使用 rank-16 LoRA 加一个混合系数。",
+      "value": {
+        "A_rank": 8,
+        "A_layers": 32,
+        "B_loop_rank": 16
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\对照结果.md",
+      "locator": "section '数据和训练条件' (line 46)",
+      "quote": "A 在 32 层使用标准 rank-8 LoRA。B 从已验收的初始适配器出发，在第 9–24 层的第二遍使用 rank-16 LoRA 和一个混合系数",
+      "confidence": "stated"
+    },
+    {
+      "claim": "In the B-startup acceptance run the step-0 logits matched the base model element for element, and the two-step losses were 2.63393 and 2.64713.",
+      "zh": "B 组启动验收中第 0 步 logits 与原底座逐元素一致，两步损失为 2.63393 与 2.64713。",
+      "value": {
+        "step0_logits_identical": true,
+        "losses": [
+          2.63393,
+          2.64713
+        ],
+        "tokens": 13,
+        "peak_gib": 7.97
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '2026-12-04 · B 组正式权重启动验收' (line 55)",
+      "quote": "第 0 步所有位置的 logits 与原底座逐元素完全一致",
+      "confidence": "measured"
+    },
+    {
+      "claim": "The 16-token adapter smoke test peaked at 9.11 GiB.",
+      "zh": "16 token 的适配器冒烟测试峰值为 9.11 GiB。",
+      "value": 9.11,
+      "unit": "GiB",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '本机验证' (line 28)",
+      "quote": "此短序列验证中的 PyTorch 峰值分配为 9.11 GiB",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Cached decode versus full forward relative logit error is 5.55% (base), 5.56% (B independent KV) and 5.60% (C shared KV) on the 4B random model in native BF16.",
+      "zh": "4B 随机权重、原生 BF16 下缓存解码对整段前向的相对 logit 误差为底座 5.55%、B 5.56%、C 5.60%。",
+      "value": {
+        "base_pct": 5.55,
+        "B_pct": 5.56,
+        "C_pct": 5.6
+      },
+      "unit": "%",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '本机验证' (line 32)",
+      "quote": "原底座为 5.55%，双循环独立 KV 为 5.56%，共享 KV 为 5.60%",
+      "confidence": "measured"
+    },
+    {
+      "claim": "E's window KV costs 4 layers x 2 x 4 heads x 256 dims x 2 B x 64 = 1,048,576 bytes, independent of context.",
+      "zh": "E 的窗口 KV 为 4 层×2×4 头×256 维×2 字节×64 = 1,048,576 字节，与上下文长度无关。",
+      "value": 1048576,
+      "unit": "bytes",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section 'E、F 两组', E paragraph (line 78)",
+      "quote": "4 层 × 2 × 4 头 × 256 维 × 2 字节 × 64 = 1,048,576 字节",
+      "confidence": "derived"
+    },
+    {
+      "claim": "E's measured second-pass private GQA KV is still 0 bytes and its window is 1,048,576 bytes at 80 tokens.",
+      "zh": "E 实测的第二遍私有 GQA KV 仍为 0 字节，80 token 时窗口为 1,048,576 字节。",
+      "value": {
+        "second_pass_gqa_bytes": 0,
+        "second_pass_window_bytes": 1048576,
+        "tokens": 80
+      },
+      "unit": "bytes",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\E\\cache.json",
+      "locator": "/second_pass_gqa_bytes, /second_pass_window_bytes",
+      "quote": "\"second_pass_window_bytes\": 1048576",
+      "confidence": "measured"
+    },
+    {
+      "claim": "At 80 tokens C and F both report 0 bytes for second-pass GQA KV and 0 bytes for window KV.",
+      "zh": "80 token 时 C 与 F 的第二遍 GQA KV 与窗口 KV 均报告 0 字节。",
+      "value": {
+        "second_pass_gqa_bytes": 0,
+        "second_pass_window_bytes": 0,
+        "tokens": 80
+      },
+      "unit": "bytes",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\F\\cache.json",
+      "locator": "/second_pass_gqa_bytes, /second_pass_window_bytes",
+      "quote": "\"second_pass_window_bytes\": 0",
+      "confidence": "measured"
+    },
+    {
+      "claim": "F has 144 tick gates; at end of training the mean |tanh lambda| is 0.008913 and the max 0.028804.",
+      "zh": "F 有 144 个空转门控；训练结束时 |tanh λ| 均值 0.008913、最大 0.028804。",
+      "value": {
+        "gates": 144,
+        "abs_mean": 0.008913,
+        "abs_max": 0.028804
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\F\\cache.json",
+      "locator": "/tick_gate_abs_mean, /tick_gate_abs_max",
+      "quote": "\"tick_gate_abs_mean\": 0.008913114666938782",
+      "confidence": "measured"
+    },
+    {
+      "claim": "44% of F's gates end at |tanh lambda| >= 0.01, and positive gates are 38-52% per tick.",
+      "zh": "F 有 44% 的门控结束时 |tanh λ| ≥ 0.01，逐拍正门控占比 38–52%。",
+      "value": {
+        "share_above_0.01_pct": 44,
+        "positive_gate_pct_range": [
+          38,
+          52
+        ]
+      },
+      "unit": "%",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '结果（2026-12-05）', F vs C bullet (line 105)",
+      "quote": "训练结束时 144 个门控的 |tanh λ| 均值 0.0089、最大 0.0288，44% 不小于 0.01",
+      "confidence": "stated"
+    },
+    {
+      "claim": "The smallest tick gates sit in the 6 GDN layers after the core, with mean 0.0035.",
+      "zh": "最小的空转门控出现在核心之后的 6 个 GDN 层，均值 0.0035。",
+      "value": 0.0035,
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '结果（2026-12-05）', F vs C bullet (line 105)",
+      "quote": "核心之后的 6 个 GDN 层最小（均值 0.0035）",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Real-weight cached-decode relative logit error at gamma=0.7 is 0.00947 (base), 0.01377 (B) and 0.00997 (C).",
+      "zh": "真实权重、γ=0.7 时缓存解码相对 logit 误差为底座 0.00947、B 0.01377、C 0.00997。",
+      "value": {
+        "base": 0.00947,
+        "B": 0.01377,
+        "C": 0.00997
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section 'E、F 两组', 真实权重复核 paragraph (line 92)",
+      "quote": "γ 强制为 0.7、16 个随机 token 时，缓存解码相对整段前向的 logit 误差为原底座 0.00947、B 0.01377、C 0.00997",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Trained-adapter greedy top-1 agreement over 6 real prompts is 0.972 (base), 0.986 (C), 1.000 (E) and 0.997 (F).",
+      "zh": "训练后适配器在 6 条真实提示上的贪心首选一致率为底座 0.972、C 0.986、E 1.000、F 0.997。",
+      "value": {
+        "base": 0.972,
+        "C": 0.986,
+        "E": 1.0,
+        "F": 0.997
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section 'E、F 两组', 真实权重复核 paragraph (line 92)",
+      "quote": "贪心首选 token 一致率为 0.972、0.986、1.000、0.997",
+      "confidence": "stated"
+    },
+    {
+      "claim": "NEGATIVE: on GPQA Diamond the 2x loop is 16 points worse than the single pass (65 vs 81 of 198), not better.",
+      "zh": "负结果：GPQA Diamond 上 2× 循环比单遍低 16 个百分点（65 对 81 /198），而非更高。",
+      "value": {
+        "single": 81,
+        "loop2x": 65,
+        "delta": -16
+      },
+      "unit": "items",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\2x-q4.json",
+      "locator": "/cases correct counted, aligned with 1x-q4.json",
+      "quote": "\"variant\": \"2x-q4\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "NEGATIVE: half-strength writeback recovers only part of the loss (73 vs 81), still below the single pass.",
+      "zh": "负结果：半强度写回只挽回部分损失（73 对 81），仍低于单遍。",
+      "value": {
+        "single": 81,
+        "half_strength": 73,
+        "full_strength": 65
+      },
+      "unit": "items",
+      "source": "D:\\train\\runs\\qwen4-2x-q4-mtp-writeback\\gpqa-half\\2x-q4-decay-0.693147180559945.json",
+      "locator": "/cases correct counted",
+      "quote": "\"repeat_weight\": 0.5",
+      "confidence": "measured"
+    },
+    {
+      "claim": "NEGATIVE: the 2x loop is slower and less accurate on GPQA, so the loop buys no quality at this setting.",
+      "zh": "负结果：2× 在 GPQA 上既更慢又更不准，该设置下循环没有换来质量。",
+      "value": "slower and worse",
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-loop-gpqa-v2\\2x-q4.json",
+      "locator": "13.2228 -> 14.1050 ms/token and 81 -> 65 correct",
+      "quote": "\"correct\": false",
+      "confidence": "derived"
+    },
+    {
+      "claim": "NEGATIVE: the digit-7 seven-segment glyph is misread as 1 by every variant (expected 37, answered 31).",
+      "zh": "负结果：七段数码管的 7 在所有变体上都被误读为 1（期望 37，实答 31）。",
+      "value": {
+        "expected": "37",
+        "observed": "31"
+      },
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-image-smoke\\1x.json",
+      "locator": "/questions/digits_alt/content",
+      "quote": "\"content\": \"31\"",
+      "confidence": "measured"
+    },
+    {
+      "claim": "NEGATIVE: E and F were retained only by the literal pre-registered rule (1-2 extra math items); the paired tests do not support any benefit.",
+      "zh": "负结果：E 与 F 只是按事先写下的标准字面保留（数学多 1–2 题）；配对检验不支持任何收益。",
+      "value": "retained literally only",
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\扩展对照.md",
+      "locator": "section '按事先写下的判死标准', closing paragraph (line 58)",
+      "quote": "E 共享+64 窗口 与 F 空转拍 没有被判死，依据都只是数学多对 1–2 题，配对检验不支持这一差别",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Caveat: all four double-loop groups end with nearly identical loss and gamma trajectories, so the budget cannot separate the loop variants.",
+      "zh": "注意：四个双循环组的损失与 γ 轨迹几乎重合，这个预算下分不出各种第二遍改法。",
+      "value": "losses 0.702 / 0.699 / 0.702 / 0.697",
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '结果（2026-12-05）', '两组共同的局限' (line 106)",
+      "quote": "四组双循环（B、C、E、F）最后 32 次更新的平均损失为 0.702、0.699、0.702、0.697，γ 轨迹几乎重合",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Caveat: E's 3.12 ms/token deficit is the same order as round-to-round noise; in 13 interleaved rounds E was slower in 8.",
+      "zh": "注意：E 慢 3.12 毫秒/token 与轮间波动同量级；13 轮交错测量中 E 慢 8 轮。",
+      "value": {
+        "delta_ms": 3.12,
+        "rounds_total": 13,
+        "rounds_e_slower": 8
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '结果（2026-12-05）', E vs C bullet (line 104)",
+      "quote": "当天三次交错测量共 13 轮里 E 慢 8 轮，差距与轮间波动同量级",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Caveat: D group (per-token FFN routing) has never been trained, so all D statements are engineering timings on random weights.",
+      "zh": "注意：D 组（逐 token FFN 路由）从未训练，关于 D 的一切只是随机权重上的工程计时。",
+      "value": "D never trained",
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\Looped研究计划.md",
+      "locator": "2026-12-05 paragraph (line 64)",
+      "quote": "D 组尚未训练。",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Caveat: the prefill_gib and decode numbers from ab_eval's latency.json were twice contaminated by machine state and must not be used for cross-group comparison.",
+      "zh": "注意：ab_eval 写入的 latency.json 两次被机器状态污染，不得用于跨组比较。",
+      "value": {
+        "contaminated_C_ms": 61.93,
+        "contaminated_E_ms": 78.73
+      },
+      "unit": "ms/token",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '计时说明' (line 110)",
+      "quote": "`ab_eval` 开头的单次计时两次被机器状态污染：C 读到 61.93",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Caveat: MSW token-efficiency rests on one run per model on one task, not a distribution.",
+      "zh": "注意：MSW 的 token 效率只是每个模型一次、单任务的运行，不是分布。",
+      "value": "1 run per model, 1 task",
+      "unit": "",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\3x-q4\\README.md",
+      "locator": "line 64 'One run per model on the same RTX 5090 Laptop GPU'",
+      "quote": "One run per model on the same RTX 5090 Laptop GPU (24 GB)",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Caveat: MTP acceptance of 35/48 comes from three short prompts with a 48-token cap, not a serving workload.",
+      "zh": "注意：35/48 的 MTP 接受率来自三个短提示、48 token 上限，不是真实服务负载。",
+      "value": {
+        "prompts": 3,
+        "cap": 48
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\writeback-smoke.json",
+      "locator": "/settings/max_new_tokens and /runs",
+      "quote": "\"max_new_tokens\": 48,",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Caveat: MTP first-hop agreement is measured on fixed true prefixes only; free-running trajectories and request latency are not covered.",
+      "zh": "注意：MTP 首跳一致率只在固定真前缀上测过，未覆盖自由生成轨迹与请求延迟。",
+      "value": "fixed true prefixes only",
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\固定前缀诊断.md",
+      "locator": "section '草稿第一跳' closing sentence (line 14)",
+      "quote": "这里衡量的是固定真前缀上的草稿匹配，实际服务时的自由生成轨迹和请求延迟另行测量",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Caveat: it is still unexplained whether the batch/rollback divergences are numeric noise or state errors.",
+      "zh": "注意：批量/回退分叉究竟来自数值误差还是状态错误，目前仍未解释。",
+      "value": "unresolved",
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-mtp-fixed-prefix-v1\\固定前缀诊断.md",
+      "locator": "section '同一前缀的验证与回退' (line 28)",
+      "quote": "现有记录尚不能区分量化或求和顺序造成的近似误差与状态恢复偏差",
+      "confidence": "stated"
+    },
+    {
+      "claim": "Caveat: the image 'digits' probe is a single 2-digit PNG per variant, far below a vision benchmark.",
+      "zh": "注意：图像 digits 探针只是每变体一张两位数 PNG，远不构成视觉基准。",
+      "value": "single 2-digit PNG per variant",
+      "unit": "",
+      "source": "D:\\train\\runs\\qwen4-image-smoke\\2x.json",
+      "locator": "/images/digits",
+      "quote": "\"bytes\": 2186",
+      "confidence": "derived"
+    },
+    {
+      "claim": "Caveat: the 3x GPQA result is an interrupted run, so it cannot be compared to the complete 1x/2x runs without noting the item subset.",
+      "zh": "注意：3× 的 GPQA 结果是中断的运行，与完整 1×/2× 比较时必须注明题号子集。",
+      "value": {
+        "scored": 156,
+        "total": 198
+      },
+      "unit": "items",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\3x-q4\\package-verification.json",
+      "locator": "/gpqa_full_strength_partial/test",
+      "quote": "GPQA Diamond, fixed choice order, aligned by question ID",
+      "confidence": "measured"
+    },
+    {
+      "claim": "Caveat: Qwen4 architecture facts come from the model card and config only; no local forward-pass verification of PLE, indexer or expert routing exists.",
+      "zh": "注意：Qwen4 架构事实仅来自模型卡与配置，本地没有对 PLE、索引器或专家路由的前向验证。",
+      "value": "config/model card only",
+      "unit": "",
+      "source": "D:\\train\\models\\Qwen4-35B-A3B\\config.json",
+      "locator": "whole file",
+      "quote": "\"model_type\": \"qwen4_moe\",",
+      "confidence": "stated"
+    },
+    {
+      "claim": "CONFLICT: A/B decode latency is 31.82 / 56.68 ms/token in the 2026-12-04 report but 37.18 / 58.67 in the 2026-12-05 interleaved table.",
+      "zh": "冲突：A/B 解码延迟在 2026-12-04 报告中为 31.82 / 56.68 ms/token，在 2026-12-05 交错表中为 37.18 / 58.67。",
+      "value": {
+        "2026-12-04": {
+          "A": 31.82,
+          "B": 56.68
+        },
+        "2026-12-05": {
+          "A": 37.18,
+          "B": 58.67
+        }
+      },
+      "unit": "ms/token",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\对照结果.md",
+      "locator": "section '本机成本' (line 22) versus 扩展对照.md 本机成本 table (line 43)",
+      "quote": "| 单用户缓存解码（ms/token） | 31.82 | 56.68 |",
+      "confidence": "measured"
+    },
+    {
+      "claim": "CONFLICT: A/B prefill is 48.89 / 83.03 ms in the 2026-12-04 report but 50.60 / 90.20 in the 2026-12-05 table.",
+      "zh": "冲突：A/B 预填充在 2026-12-04 报告中为 48.89 / 83.03 毫秒，在 2026-12-05 表中为 50.60 / 90.20。",
+      "value": {
+        "2026-12-04": {
+          "A": 48.89,
+          "B": 83.03
+        },
+        "2026-12-05": {
+          "A": 50.6,
+          "B": 90.2
+        }
+      },
+      "unit": "ms",
+      "source": "D:\\0startLLMtrain\\slh\\artifacts\\ab_v1\\对照结果.md",
+      "locator": "section '本机成本' (line 21) versus 扩展对照.md 本机成本 table (line 42)",
+      "quote": "| 输入 64 token 的预填充（ms） | 48.89 | 83.03 |",
+      "confidence": "measured"
+    },
+    {
+      "claim": "CONFLICT: the half-strength GPQA score is null in writeback-smoke.json while the release card and the gpqa-half run report 73/198.",
+      "zh": "冲突：writeback-smoke.json 中半强度 GPQA 分数为 null，而发布卡与 gpqa-half 运行报告 73/198。",
+      "value": {
+        "writeback_smoke": null,
+        "release_card_and_run": 73
+      },
+      "unit": "items",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\writeback-smoke.json",
+      "locator": "/prior_gpqa_diamond/half_write_2x_score",
+      "quote": "\"half_write_2x_score\": null",
+      "confidence": "measured"
+    },
+    {
+      "claim": "CONFLICT: the 3x release card says this configuration has MTP disabled for GPQA but that the MSW run used MTP drafting at depth 2.",
+      "zh": "冲突：3× 发布卡称该配置关闭 MTP（GPQA），但又称 MSW 运行使用了深度 2 的 MTP 草稿。",
+      "value": {
+        "gpqa_mtp": "off",
+        "msw_mtp_depth": 2
+      },
+      "unit": "",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\3x-q4\\README.md",
+      "locator": "Chinese download section (line 32) versus MSW conditions (line 64)",
+      "quote": "此 3× 配置关闭 MTP，随包提供的头供复用",
+      "confidence": "measured"
+    },
+    {
+      "claim": "CONFLICT: the C-vs-B pooled 1:9 McNemar result (p=0.021) was not pre-specified; the separately reported p values are 0.219 and 0.125.",
+      "zh": "冲突：C 对 B 合并 1:9 的 McNemar 结果（p=0.021）并非事先指定；分别报告的 p 为 0.219 与 0.125。",
+      "value": {
+        "math_p": 0.219,
+        "code_p": 0.125,
+        "pooled_p": 0.021,
+        "pre_specified": false
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\实验核算.md",
+      "locator": "section '结果（2026-12-05）', C vs B bullet (line 107)",
+      "quote": "事后合并为 1:9（p=0.021，未事先指定）",
+      "confidence": "stated"
+    },
+    {
+      "claim": "CONFLICT: the Looped research plan says B-vs-C disagreement is 9:1 while the accounting doc orders it 1:9; the orientation is candidate:control vs control:candidate.",
+      "zh": "冲突：研究计划写 B 对 C 的不一致为 9:1，核算文档写 1:9；差别在于是“候选:对照”还是“对照:候选”。",
+      "value": {
+        "plan_orientation": "9:1",
+        "accounting_orientation": "1:9"
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\slh\\Looped研究计划.md",
+      "locator": "2026-12-05 paragraph (line 64)",
+      "quote": "B（独立 KV）相对 C 的不一致对为 9:1",
+      "confidence": "stated"
+    },
+    {
+      "claim": "CONFLICT: image_matrix.py expects 2x-q4.json / 3x-q4.json / 2x-q4-baseline.json but the run directory holds 1x.json / 2x.json / 3x.json, so the merged record was never produced.",
+      "zh": "冲突：image_matrix.py 预期 2x-q4.json / 3x-q4.json / 2x-q4-baseline.json，而运行目录中是 1x.json / 2x.json / 3x.json，因此合并记录从未生成。",
+      "value": {
+        "expected": [
+          "2x-q4.json",
+          "3x-q4.json",
+          "2x-q4-baseline.json"
+        ],
+        "present": [
+          "1x.json",
+          "2x.json",
+          "3x.json"
+        ]
+      },
+      "unit": "",
+      "source": "D:\\0startLLMtrain\\research\\qwen4_loop\\image_matrix.py",
+      "locator": "CONFIGS and merge loop (lines 22-25, 92-95)",
+      "quote": "for label in (\"2x-q4\", \"3x-q4\", \"2x-q4-baseline\"):",
+      "confidence": "measured"
+    },
+    {
+      "claim": "CONFLICT: the 2x-q4 release README links ./evidence.json, which is not present in the package directory.",
+      "zh": "冲突：2× Q4 发布卡链接了 ./evidence.json，但该文件不在发布目录中。",
+      "value": "evidence.json missing",
+      "unit": "",
+      "source": "D:\\train\\release-assets\\looped-qwen4-full-upload\\2x-q4\\README.md",
+      "locator": "line 34 and line 69 link [运行记录](./evidence.json) / [evidence.json](evidence.json)",
+      "quote": "[运行记录](./evidence.json)",
+      "confidence": "measured"
+    }
+  ]
+}
