@@ -296,7 +296,7 @@ python verify.py 2x-q4 --out smoke.json</pre>
 
 **Evidence and hashes.** Every number in this report is backed by a machine-readable record. The reproduction package ships `evidence/numbers.json` (225 items, each with value, unit, source file, locator, verbatim quote, and a measured/derived/stated confidence label), `evidence/inventory.md` (a human-readable digest with gaps and cautions), and `evidence/image-input-smoke.json` (the exact image-probe answers, image SHA-256 values, runtime log lines, and the projector hash). The release repositories contain the original `evidence.json`, `package-verification.json`, `writeback-smoke.json`, and `gpqa-thinking-comparison.json` run records.
 
-**Published builds.** The four looped releases are hosted on the Hugging Face Hub: `Shokou1/looped-qwen4-35b` (2× Q4_K_M), `Shokou1/looped-qwen4-35b-3x-q4`, `Shokou1/looped-qwen4-35b-2x-q3`, and `Shokou1/looped-qwen4-35b-3x-q3`. Each contains the quantised weights, the MTP sidecar where applicable, the runtime patch, `serve.py`, `verify.py`, `verify_image.py`, the image smoke-test record, and its source images.
+**Published builds.** The four looped releases are hosted on the Hugging Face Hub as `Shokou1/2x-q4` (2× Q4_K_M), `Shokou1/3x-q4`, `Shokou1/2x-q3`, and `Shokou1/3x-q3`. Each contains the quantised weights, the MTP sidecar where applicable, the runtime patch, `serve.py`, `verify.py`, `verify_image.py`, the image smoke-test record, and its source images.
 
 ## 10 Conclusion
 

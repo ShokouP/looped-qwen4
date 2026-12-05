@@ -6,7 +6,7 @@
 
 📄 **Paper:** [PDF](paper/paper.pdf) · [HTML](paper/paper.html) · [Markdown source](paper/paper.md)
 🤗 **Report repository:** [Shokou1/looped-qwen4-report](https://huggingface.co/Shokou1/looped-qwen4-report) (bilingual abstract, PDF, full evidence)
-🤗 **Models:** [2× Q4](https://huggingface.co/Shokou1/looped-qwen4-35b) · [3× Q4](https://huggingface.co/Shokou1/looped-qwen4-35b-3x-q4) · [2× Q3](https://huggingface.co/Shokou1/looped-qwen4-35b-2x-q3) · [3× Q3](https://huggingface.co/Shokou1/looped-qwen4-35b-3x-q3)
+🤗 **Models:** [2x-q4](https://huggingface.co/Shokou1/2x-q4) · [3x-q4](https://huggingface.co/Shokou1/3x-q4) · [2x-q3](https://huggingface.co/Shokou1/2x-q3) · [3x-q3](https://huggingface.co/Shokou1/3x-q3)
 
 ---
 
