@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <title>Sparse-Loop Hybrid: Technical Report</title>
 <style>
-/* arXiv-style preprint layout for headless Chromium print-to-PDF. */
+/* arXiv-style preprint layout for headless Chromium print-to-PDF.
+   Page numbers, running headers and PDF metadata are stamped afterwards by
+   `stamp_pdf.py`, because Chromium does not support CSS margin boxes. */
 
 @page {
   size: A4;
-  margin: 22mm 20mm 24mm 20mm;
+  margin: 23mm 20mm 24mm 20mm;
 }
 
 html {
@@ -17,105 +19,145 @@ html {
 
 body {
   margin: 0;
-  color: #111;
+  color: #141414;
   background: #fff;
   font-family: "Times New Roman", "Nimbus Roman", "Liberation Serif", "Songti SC", "SimSun", serif;
-  line-height: 1.42;
+  line-height: 1.40;
   text-align: justify;
   hyphens: auto;
+  -webkit-hyphens: auto;
 }
+
+/* ---------- title block ---------- */
 
 header.title-block {
   text-align: center;
-  margin: 4mm 0 7mm 0;
+  margin: 1mm 0 4.5mm 0;
 }
 
 .preprint-label {
-  font-size: 9pt;
-  letter-spacing: 0.12em;
+  font-size: 8.6pt;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #555;
-  margin-bottom: 3mm;
+  color: #666;
+  margin-bottom: 3.5mm;
 }
 
 h1.title {
   font-size: 19pt;
-  line-height: 1.25;
-  margin: 0 0 4mm 0;
+  line-height: 1.24;
+  margin: 0 0 3.5mm 0;
   font-weight: bold;
+  letter-spacing: 0.002em;
 }
 
 p.subtitle {
-  font-size: 12pt;
-  margin: 0 0 4mm 0;
-  color: #222;
+  font-size: 11.6pt;
+  margin: 0 0 3.5mm 0;
+  color: #2b2b2b;
 }
 
 p.authors {
-  font-size: 11.5pt;
-  margin: 0 0 1.5mm 0;
+  font-size: 12pt;
+  margin: 0 0 1.4mm 0;
+  letter-spacing: 0.02em;
 }
 
 p.affiliation {
   font-size: 10pt;
   font-style: italic;
-  margin: 0 0 1.5mm 0;
+  margin: 0 0 1.4mm 0;
   color: #333;
 }
 
 p.correspondence {
-  font-size: 9pt;
-  color: #444;
+  font-size: 8.8pt;
+  color: #4a4a4a;
   margin: 0;
 }
 
+/* ---------- abstracts ---------- */
+
 .abstract-box {
-  margin: 0 8mm 6mm 8mm;
-  padding: 4mm 0 4mm 0;
-  border-top: 1px solid #999;
-  border-bottom: 1px solid #999;
+  margin: 0 6mm 3.5mm 6mm;
+  padding: 3.2mm 0 1.6mm 0;
+  border-top: 0.9px solid #8a8a8a;
+  border-bottom: 0.9px solid #8a8a8a;
 }
 
-.abstract-box h2 {
-  font-size: 10.5pt;
+.abstract-lang {
+  page-break-inside: avoid;
+}
+
+.abstract-lang h2 {
+  font-size: 10.2pt;
   text-align: center;
-  margin: 0 0 2mm 0;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.09em;
+  margin: 0 0 1.6mm 0;
 }
 
-.abstract-box p {
-  font-size: 9.8pt;
-  line-height: 1.38;
+.abstract-lang p {
+  font-size: 9.05pt;
+  line-height: 1.30;
   margin: 0 0 2mm 0;
 }
 
-.abstract-box p.zh {
+.abstract-lang.en {
+  margin-bottom: 1.2mm;
+}
+
+.abstract-lang.zh h2 {
+  font-family: "Times New Roman", "SimSun", serif;
+  letter-spacing: 0.28em;
+  margin-bottom: 1.2mm;
+}
+
+.abstract-lang.zh p {
   font-family: "Songti SC", "SimSun", "Times New Roman", serif;
+  font-size: 8.85pt;
+  line-height: 1.35;
   text-align: justify;
 }
 
 .keywords {
-  font-size: 9.3pt;
+  font-size: 8.7pt;
   color: #333;
-  margin: 0 8mm 7mm 8mm;
+  margin: 0 6mm 4.6mm 6mm;
 }
 
+.keywords b {
+  letter-spacing: 0.02em;
+}
+
+/* ---------- headings ---------- */
+
 h2.section {
-  font-size: 12.5pt;
-  margin: 7mm 0 2.5mm 0;
+  font-size: 12.4pt;
+  margin: 6.8mm 0 2.3mm 0;
+  padding-bottom: 1.2mm;
   font-weight: bold;
+  border-bottom: 0.45px solid #d2d2d2;
   page-break-after: avoid;
 }
 
 h3.subsection {
-  font-size: 11pt;
-  margin: 4.5mm 0 1.8mm 0;
+  font-size: 10.9pt;
+  margin: 4.6mm 0 1.7mm 0;
   font-weight: bold;
   page-break-after: avoid;
 }
 
+h4 {
+  font-size: 10.2pt;
+  margin: 3.6mm 0 1.4mm 0;
+  font-weight: bold;
+  page-break-after: avoid;
+}
+
+/* ---------- body ---------- */
+
 p {
-  margin: 0 0 2.2mm 0;
+  margin: 0 0 2.25mm 0;
   orphans: 2;
   widows: 2;
 }
@@ -126,11 +168,17 @@ ul, ol {
 }
 
 li {
-  margin-bottom: 1.1mm;
+  margin-bottom: 1.2mm;
 }
 
+strong, b {
+  font-weight: bold;
+}
+
+/* ---------- figures ---------- */
+
 figure {
-  margin: 4mm 0 4.5mm 0;
+  margin: 3.6mm 0 4.2mm 0;
   text-align: center;
   page-break-inside: avoid;
 }
@@ -139,10 +187,18 @@ figure img {
   max-width: 100%;
 }
 
+figure.fig-compact img {
+  max-width: 78%;
+}
+
+figure.fig-tall img {
+  max-width: 88%;
+}
+
 figcaption {
-  font-size: 9pt;
-  line-height: 1.32;
-  margin-top: 2mm;
+  font-size: 8.9pt;
+  line-height: 1.34;
+  margin-top: 1.8mm;
   text-align: justify;
   color: #222;
 }
@@ -151,33 +207,38 @@ figcaption b {
   font-weight: bold;
 }
 
+/* ---------- tables ---------- */
+
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 9pt;
-  margin: 2mm 0 5mm 0;
+  font-size: 8.6pt;
+  line-height: 1.25;
+  margin: 1.8mm 0 4.6mm 0;
   page-break-inside: avoid;
 }
 
 caption {
   caption-side: top;
   text-align: left;
-  font-size: 9pt;
-  margin-bottom: 1.6mm;
+  font-size: 8.9pt;
+  margin-bottom: 1.5mm;
   color: #222;
 }
 
 th {
   border-top: 1.1px solid #222;
-  border-bottom: 0.6px solid #222;
-  padding: 1.4mm 1.2mm;
+  border-bottom: 0.55px solid #222;
+  padding: 1.3mm 1.1mm;
   text-align: left;
   font-weight: bold;
+  vertical-align: bottom;
 }
 
 td {
-  padding: 1.1mm 1.2mm;
-  border-bottom: 0.3px solid #ccc;
+  padding: 1.1mm 1.1mm;
+  border-bottom: 0.3px solid #cfcfcf;
+  vertical-align: top;
 }
 
 tr:last-child td {
@@ -189,32 +250,42 @@ td.num, th.num {
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- code ---------- */
+
 code, pre {
   font-family: "Cascadia Mono", "Consolas", "Liberation Mono", monospace;
-  font-size: 8.6pt;
+  font-size: 8.5pt;
 }
 
 p code, li code, td code {
-  background: #f4f4f4;
+  background: #f3f3f3;
   padding: 0 0.6mm;
   border-radius: 1px;
 }
 
 pre {
   background: #f7f7f7;
-  border: 0.5px solid #ddd;
-  padding: 2.4mm 3mm;
-  line-height: 1.3;
+  border: 0.5px solid #dedede;
+  border-radius: 1px;
+  padding: 2.3mm 3mm;
+  line-height: 1.32;
   white-space: pre-wrap;
   word-break: break-all;
   margin: 0 0 3mm 0;
   page-break-inside: avoid;
 }
 
+/* ---------- misc ---------- */
+
 .equation {
-  margin: 2.5mm auto 3mm auto;
+  margin: 2.8mm auto 3.2mm auto;
   text-align: center;
   font-style: normal;
+  font-size: 10.2pt;
+}
+
+.equation i {
+  font-style: italic;
 }
 
 .equation .num {
@@ -232,37 +303,16 @@ a {
   text-decoration: none;
 }
 
-.refs {
-  font-size: 9pt;
-  line-height: 1.34;
-}
-
-.refs li {
-  margin-bottom: 1.4mm;
-}
-
-.appendix {
-  border-top: 1px solid #999;
-  margin-top: 8mm;
-  padding-top: 4mm;
+a:hover {
+  text-decoration: underline;
 }
 
 .small {
-  font-size: 9pt;
+  font-size: 8.9pt;
 }
 
 .page-break {
   page-break-before: always;
-}
-
-.two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5mm;
-}
-
-.two-col figure {
-  margin: 0 0 3mm 0;
 }
 
 .mono-small {
@@ -270,6 +320,34 @@ a {
   font-size: 8.2pt;
   line-height: 1.3;
   white-space: pre-wrap;
+}
+
+/* ---------- references ---------- */
+
+.refs {
+  font-size: 8.9pt;
+  line-height: 1.34;
+}
+
+.refs li {
+  margin-bottom: 1.3mm;
+}
+
+.refs .small {
+  font-size: 8.2pt;
+  color: #333;
+}
+
+/* ---------- appendix ---------- */
+
+.appendix {
+  page-break-before: always;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.appendix h2.section {
+  border-bottom: none;
 }
 
 </style>
@@ -285,10 +363,14 @@ a {
 </header>
 
 <div class="abstract-box">
+<div class="abstract-lang en">
 <h2>Abstract</h2>
 <p>We study <i>local-layer looping</i>: running a contiguous block of middle transformer layers more than once, with the same weights, in order to trade single-user decoding latency for reasoning and long-context quality. The report covers two connected efforts. First, <b>SLH (Sparse-Loop Hybrid)</b> retrains the middle 50% of the 32-layer Qwen3.5-4B text model — 12 Gated DeltaNet and 4 grouped-query attention layers — as a second pass, and compares six controlled variants (single pass with standard LoRA; independent versus shared second-pass KV; windowed second-pass KV; per-token FFN routing; learned idle ticks) under one fixed data, optimizer, and evaluation protocol. Under a 128-update budget the learned loop mixes only about 1.6% of the second-pass signal into the residual stream, and the paired quality differences between variants stay inside decoding noise; routing and idle ticks add cost without measurable benefit. Second, we implement the same idea at inference time on <b>Qwen4-35B-A3B</b>, a 40-layer hybrid Gated-DeltaNet / sparse-attention mixture-of-experts model with a 20B n-gram embedding, an MTP draft head, and a vision encoder. A patch to llama.cpp reruns zero-based layers 20–23 two or three times, with independent QSA key/value, indexer, and Gated DeltaNet recurrent/convolution state per pass; an optional writeback coefficient controls how the extra pass enters layer 24, and the official MTP head and vision projector remain usable. On an RTX 5090 Laptop (24 GB), the 2× build decodes at 14.11 ms/token versus 13.22 ms/token single-pass (+6.7%), and the cached state grows by 16.3 MiB per added pass at 4K context. Short-answer GPQA Diamond falls from 81/198 to 65/198 at full strength (19 gained, 35 lost; exact McNemar p = 0.040), while a half-strength writeback reaches 73/198. A code-repair example suggests a token-efficiency effect (3.7% fewer output tokens at equal test pass count), and we verify with official weights and projector that the looped runtime answers image questions, including exact transcription of rendered text. All numbers, negative results, hashes, and commands needed to repeat the measurements are released.</p>
-<p class="zh">&nbsp;</p>
+</div>
+<div class="abstract-lang zh">
+<h2>摘要</h2>
 <p class="zh">我们研究<b>局部层循环</b>：把中间一段连续的 Transformer 层用同一套权重多执行一到两遍，以单用户解码延迟换取推理与长上下文质量。本报告包含两条相互关联的工作。其一，<b>SLH（Sparse-Loop Hybrid）</b>把 32 层 Qwen3.5-4B 文本模型中间 50% 的层（12 个 Gated DeltaNet 与 4 个分组查询注意力层）作为第二遍重新训练，并在同一份数据、优化器与评测协议下比较六种受控变体（单遍加标准 LoRA；第二遍独立 KV 与共享 KV；窗口 KV；逐 token FFN 路由；可学习空转拍）。在 128 次更新预算下，学到的循环只把约 1.6% 的第二遍信号混入残差流，各变体之间的配对质量差异落在解码噪声内；路由与空转拍增加开销，却没有可测收益。其二，我们在推理期把同一想法实现在 <b>Qwen4-35B-A3B</b> 上——一个 40 层、Gated DeltaNet 与稀疏注意力混合的专家模型，带 20B n-gram 嵌入、MTP 草稿头与视觉编码器。我们给 llama.cpp 打补丁，让零起点编号第 20–23 层执行两遍或三遍，每遍独立维护 QSA 键值、索引器与 Gated DeltaNet 递推/卷积状态；可选的写回系数控制额外一遍如何进入第 24 层，官方 MTP 头与视觉投影文件仍可使用。在 RTX 5090 Laptop（24 GB）上，2× 版本解码为 14.11 ms/token，单遍为 13.22 ms/token（+6.7%）；4K 上下文下每增加一遍，缓存增加 16.3 MiB。短答 GPQA Diamond 从 81/198 降到 65/198（19 题由错变对、35 题由对变错，精确 McNemar p = 0.040），半强度写回为 73/198。一个代码修复样例提示可能存在 token 效率收益（测试通过数相同时输出 token 少 3.7%）；我们也用官方权重与投影文件验证了 looped 运行时能回答图像问题，包括逐字转录渲染文本。报告同时发布全部数字、负结果、文件哈希与复现命令。</p>
+</div>
 </div>
 
 <p class="keywords"><b>Keywords:</b> looped transformers · recurrent depth · Gated DeltaNet · sparse attention · mixture-of-experts · speculative decoding · vision-language models · on-device inference · llama.cpp · negative results</p>
@@ -319,7 +401,7 @@ a {
 <h3>3.1 Base model</h3>
 <p>Qwen4-35B-A3B is a 40-layer hybrid mixture-of-experts model with 35B total and 3B activated parameters, plus a 20B n-gram embedding and a 2B MTP head. The layer layout is ten groups of <code>3 × (Gated DeltaNet → MoE) → 1 × (Qwen Sparse Attention → MoE)</code>. Table 1 collects the configuration facts used by the runtime accounting.</p>
 <table>
-<caption><b>Table 1.</b> Qwen4-35B-A3B configuration facts used in this report (from the official model card and `config.json`).</caption>
+<caption><b>Table 1.</b> Qwen4-35B-A3B configuration facts used in this report (from the official model card and <code>config.json</code>).</caption>
 <tr><th>Component</th><th>Value</th></tr>
 <tr><td>Layers / hidden size</td><td>40 / 2048</td></tr>
 <tr><td>Layer pattern</td><td>10 × [3 × (GDN → MoE), 1 × (QSA → MoE)]</td></tr>
@@ -337,8 +419,6 @@ a {
 <h3>3.2 Loop schedule and cache isolation</h3>
 <p>The runtime patch changes the model's execution schedule, not its weights. At load time, if <code>QWEN4_LOOP_PASSES = p ∈ {2,3}</code>, the loader reserves <code>40 + 4(p−1)</code> virtual layer addresses and builds a schedule vector. Graph construction walks the schedule instead of the parameter index: zero-based layers 0…23 execute once, layers 20…23 execute an extra <code>p−1</code> times, and layers 24…39 execute once after the loop. Each virtual address has its own cache slot, so each pass over the four-layer block stores its own QSA key/value, indexer state, and Gated DeltaNet recurrent and convolution state. The four parameter layers are shared.</p>
 <p>The resulting graph executes 44 layer steps for 2× and 48 for 3×, while storing the original 40 parameter layers. The corresponding CUDA graph sizes grow from 5,390 nodes at 1× to 5,920 at 2× and 6,450 at 3×. Table 2 gives the measured cache footprint at a 1024-token context, taken from the runtime log at load time.</p>
-<figure><img src="figures/fig1-architecture.png" alt="Qwen4 layer map and loop schedules"><figcaption><b>Figure 1.</b> (a) The 40-layer Qwen4-35B-A3B stack: linear-attention (Gated DeltaNet) blocks in blue, sparse-attention blocks in orange, three-to-one within each group of four; the looped block is zero-based layers 20–23. (b) Execution schedules for the 1×, 2×, and 3× builds. The loop turns 40 parameter layers into 44 or 48 graph steps without adding parameters; grey segments are the unchanged base pass and tail, red segments are the repeated block with its own cache state.</figcaption></figure>
-
 <table>
 <caption><b>Table 2.</b> Measured cached state for the looped runtime at context 1024, batch 1 (from the release smoke test). QSA KV + indexer and Gated DeltaNet state are separate allocations.</caption>
 <tr><th>Build</th><th class="num">Layer steps</th><th class="num">QSA KV + indexer (MiB)</th><th class="num">GDN state (MiB)</th></tr>
@@ -347,10 +427,12 @@ a {
 <tr><td>3×</td><td class="num">48</td><td class="num">30.00</td><td class="num">75.66</td></tr>
 </table>
 
+<figure><img src="figures/fig1-architecture.png" alt="Qwen4 layer map and loop schedules"><figcaption><b>Figure 1.</b> (a) The 40-layer Qwen4-35B-A3B stack: linear-attention (Gated DeltaNet) blocks in blue, sparse-attention blocks in orange, three-to-one within each group of four; the looped block is zero-based layers 20–23. (b) Execution schedules for the 1×, 2×, and 3× builds. The loop turns 40 parameter layers into 44 or 48 graph steps without adding parameters; grey segments are the unchanged base pass and tail, red segments are the repeated block with its own cache state.</figcaption></figure>
+
 <p>At 4096 tokens the single-pass build uses 80 MiB of main KV, 20 MiB of indexer KV, and 63.09 MiB of recurrent buffers; each added pass increases these by about 8, 2, and 6.29 MiB, i.e. 16.29 MiB per added pass. The increments are linear in context length for the attention caches and constant for the recurrent state.</p>
 <h3>3.3 Residual writeback</h3>
 <p>A looped block produces several candidate updates for the same residual position. The naive choice is to let the last pass win; the runtime also supports a fixed mixing coefficient. In the 2× build, layer 24 reads</p>
-<div class="equation">h<sub>24</sub> = A + α · (B − A),&nbsp;&nbsp;&nbsp;α = 1 − e<sup>−λ</sup></div>
+<div class="equation"><i>h</i><sub>24</sub> = <i>A</i> + α(<i>B</i> − <i>A</i>),&nbsp;&nbsp;&nbsp;α = 1 − e<sup>−λ</sup></div>
 
 <p>where <code>A</code> is the first-pass output of the block and <code>B</code> the second-pass output, and <code>λ</code> is set by <code>QWEN4_LOOP_DECAY</code> (α = 0.5 at λ = ln 2). α = 1 is the full-strength loop; α = 0 reduces exactly to the single-pass model. The coefficient is shared by all tokens and all four layers; there is no learned gate. This is the deliberate simplification relative to GLM-5.4's per-token write gate, and our results should be read as a lower bound on what a trained gate could achieve.</p>
 <h3>3.4 MTP integration</h3>
@@ -452,7 +534,7 @@ a {
 <tr><td>3× loop</td><td>✓ 42</td><td>31 (expected 37)</td><td>✓ red circle, blue square, green triangle</td><td>✓</td><td>Tokyo</td></tr>
 </table>
 
-<figure><img src="figures/fig5-image-probes.png" alt="Image probes"><figcaption><b>Figure 5.</b> The image probes and the looped runtime's answers. The two seven-segment number images are drawn deterministically by the probe script; the shape image is a 480 × 480 render with three coloured objects; the text image uses a regular font and is only generated when Pillow is available. All three builds read 42 and all three shapes correctly; the second seven-segment number is misread as 31 by every build, while the regular-font image is transcribed exactly.</figcaption></figure>
+<figure class="fig-compact"><img src="figures/fig5-image-probes.png" alt="Image probes"><figcaption><b>Figure 5.</b> The image probes and the looped runtime's answers. The two seven-segment number images are drawn deterministically by the probe script; the shape image is a 480 × 480 render with three coloured objects; the text image uses a regular font and is only generated when Pillow is available. All three builds read 42 and all three shapes correctly; the second seven-segment number is misread as 31 by every build, while the regular-font image is transcribed exactly.</figcaption></figure>
 
 <p>Two conclusions follow. First, the loop patch composes with the multimodal projector: image embeddings enter the same repeated block and the model answers about them, which was the open question. Second, the runtime is a community implementation, not a replacement for the upstream Qwen4 processor; the image path is only as good as the projector/decoding configuration, and our small probe set should not be read as an OCR or grounding benchmark.</p>
 <h2>7 Discussion</h2>
@@ -533,11 +615,11 @@ python verify.py 2x-q4 --out smoke.json</pre>
 <h2 class="section">Appendix B. Negative results in one place</h2>
 <ul>
 <li>D (per-token FFN routing): theoretical 1.186× FFN FLOPs, measured +9.7% decode latency; not trained.</li>
-<li>E (64-position window KV): no quality separation from C (math 4:3, p = 1.000), +3.12 ms/token decode (+5.4%), +1 MiB state.</li>
+<li>E (64-position window KV): no quality separation from C (math 3 vs 4, p = 1.000), +3.12 ms/token decode (+5.4%), +1 MiB state.</li>
 <li>F (idle ticks): gates open (44% of 144 gates ≥ 0.01, max |tanh λ| = 0.0288) but no quality separation; +278 ms prefill, 3.1× training time, +3.2 GiB peak memory.</li>
 <li>2× Qwen4 at full writeback: GPQA 65/198 vs 81/198, 19 gained, 35 lost, p = 0.040.</li>
-<li>Second seven-segment digit image: read as 31 instead of 37 in the 1× and 3× builds.</li>
-<li>SLH loop gate: tanh γ ≈ 0.015–0.017 after training; second pass contributes ≈1.6%.</li>
+<li>Second seven-segment digit image: read as 31 instead of 37 in every tested build.</li>
+<li>SLH loop gate: tanh γ ≈ 0.0150–0.0166 after training; second pass contributes ≈1.6%.</li>
 </ul>
 
 <h2 class="section">Appendix C. Commands</h2>

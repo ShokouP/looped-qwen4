@@ -8,10 +8,14 @@
 </header>
 
 <div class="abstract-box">
+<div class="abstract-lang en">
 <h2>Abstract</h2>
 <p>We study <i>local-layer looping</i>: running a contiguous block of middle transformer layers more than once, with the same weights, in order to trade single-user decoding latency for reasoning and long-context quality. The report covers two connected efforts. First, <b>SLH (Sparse-Loop Hybrid)</b> retrains the middle 50% of the 32-layer Qwen3.5-4B text model — 12 Gated DeltaNet and 4 grouped-query attention layers — as a second pass, and compares six controlled variants (single pass with standard LoRA; independent versus shared second-pass KV; windowed second-pass KV; per-token FFN routing; learned idle ticks) under one fixed data, optimizer, and evaluation protocol. Under a 128-update budget the learned loop mixes only about 1.6% of the second-pass signal into the residual stream, and the paired quality differences between variants stay inside decoding noise; routing and idle ticks add cost without measurable benefit. Second, we implement the same idea at inference time on <b>Qwen4-35B-A3B</b>, a 40-layer hybrid Gated-DeltaNet / sparse-attention mixture-of-experts model with a 20B n-gram embedding, an MTP draft head, and a vision encoder. A patch to llama.cpp reruns zero-based layers 20–23 two or three times, with independent QSA key/value, indexer, and Gated DeltaNet recurrent/convolution state per pass; an optional writeback coefficient controls how the extra pass enters layer 24, and the official MTP head and vision projector remain usable. On an RTX 5090 Laptop (24 GB), the 2× build decodes at 14.11 ms/token versus 13.22 ms/token single-pass (+6.7%), and the cached state grows by 16.3 MiB per added pass at 4K context. Short-answer GPQA Diamond falls from 81/198 to 65/198 at full strength (19 gained, 35 lost; exact McNemar p = 0.040), while a half-strength writeback reaches 73/198. A code-repair example suggests a token-efficiency effect (3.7% fewer output tokens at equal test pass count), and we verify with official weights and projector that the looped runtime answers image questions, including exact transcription of rendered text. All numbers, negative results, hashes, and commands needed to repeat the measurements are released.</p>
-<p class="zh">&nbsp;</p>
+</div>
+<div class="abstract-lang zh">
+<h2>摘要</h2>
 <p class="zh">我们研究<b>局部层循环</b>：把中间一段连续的 Transformer 层用同一套权重多执行一到两遍，以单用户解码延迟换取推理与长上下文质量。本报告包含两条相互关联的工作。其一，<b>SLH（Sparse-Loop Hybrid）</b>把 32 层 Qwen3.5-4B 文本模型中间 50% 的层（12 个 Gated DeltaNet 与 4 个分组查询注意力层）作为第二遍重新训练，并在同一份数据、优化器与评测协议下比较六种受控变体（单遍加标准 LoRA；第二遍独立 KV 与共享 KV；窗口 KV；逐 token FFN 路由；可学习空转拍）。在 128 次更新预算下，学到的循环只把约 1.6% 的第二遍信号混入残差流，各变体之间的配对质量差异落在解码噪声内；路由与空转拍增加开销，却没有可测收益。其二，我们在推理期把同一想法实现在 <b>Qwen4-35B-A3B</b> 上——一个 40 层、Gated DeltaNet 与稀疏注意力混合的专家模型，带 20B n-gram 嵌入、MTP 草稿头与视觉编码器。我们给 llama.cpp 打补丁，让零起点编号第 20–23 层执行两遍或三遍，每遍独立维护 QSA 键值、索引器与 Gated DeltaNet 递推/卷积状态；可选的写回系数控制额外一遍如何进入第 24 层，官方 MTP 头与视觉投影文件仍可使用。在 RTX 5090 Laptop（24 GB）上，2× 版本解码为 14.11 ms/token，单遍为 13.22 ms/token（+6.7%）；4K 上下文下每增加一遍，缓存增加 16.3 MiB。短答 GPQA Diamond 从 81/198 降到 65/198（19 题由错变对、35 题由对变错，精确 McNemar p = 0.040），半强度写回为 73/198。一个代码修复样例提示可能存在 token 效率收益（测试通过数相同时输出 token 少 3.7%）；我们也用官方权重与投影文件验证了 looped 运行时能回答图像问题，包括逐字转录渲染文本。报告同时发布全部数字、负结果、文件哈希与复现命令。</p>
+</div>
 </div>
 
 <p class="keywords"><b>Keywords:</b> looped transformers · recurrent depth · Gated DeltaNet · sparse attention · mixture-of-experts · speculative decoding · vision-language models · on-device inference · llama.cpp · negative results</p>
@@ -62,7 +66,7 @@ Qwen4-35B-A3B is a causal language model with a vision encoder: image and video 
 Qwen4-35B-A3B is a 40-layer hybrid mixture-of-experts model with 35B total and 3B activated parameters, plus a 20B n-gram embedding and a 2B MTP head. The layer layout is ten groups of `3 × (Gated DeltaNet → MoE) → 1 × (Qwen Sparse Attention → MoE)`. Table 1 collects the configuration facts used by the runtime accounting.
 
 <table>
-<caption><b>Table 1.</b> Qwen4-35B-A3B configuration facts used in this report (from the official model card and `config.json`).</caption>
+<caption><b>Table 1.</b> Qwen4-35B-A3B configuration facts used in this report (from the official model card and <code>config.json</code>).</caption>
 <tr><th>Component</th><th>Value</th></tr>
 <tr><td>Layers / hidden size</td><td>40 / 2048</td></tr>
 <tr><td>Layer pattern</td><td>10 × [3 × (GDN → MoE), 1 × (QSA → MoE)]</td></tr>
@@ -83,8 +87,6 @@ The runtime patch changes the model's execution schedule, not its weights. At lo
 
 The resulting graph executes 44 layer steps for 2× and 48 for 3×, while storing the original 40 parameter layers. The corresponding CUDA graph sizes grow from 5,390 nodes at 1× to 5,920 at 2× and 6,450 at 3×. Table 2 gives the measured cache footprint at a 1024-token context, taken from the runtime log at load time.
 
-<figure><img src="figures/fig1-architecture.png" alt="Qwen4 layer map and loop schedules"><figcaption><b>Figure 1.</b> (a) The 40-layer Qwen4-35B-A3B stack: linear-attention (Gated DeltaNet) blocks in blue, sparse-attention blocks in orange, three-to-one within each group of four; the looped block is zero-based layers 20–23. (b) Execution schedules for the 1×, 2×, and 3× builds. The loop turns 40 parameter layers into 44 or 48 graph steps without adding parameters; grey segments are the unchanged base pass and tail, red segments are the repeated block with its own cache state.</figcaption></figure>
-
 <table>
 <caption><b>Table 2.</b> Measured cached state for the looped runtime at context 1024, batch 1 (from the release smoke test). QSA KV + indexer and Gated DeltaNet state are separate allocations.</caption>
 <tr><th>Build</th><th class="num">Layer steps</th><th class="num">QSA KV + indexer (MiB)</th><th class="num">GDN state (MiB)</th></tr>
@@ -93,13 +95,15 @@ The resulting graph executes 44 layer steps for 2× and 48 for 3×, while storin
 <tr><td>3×</td><td class="num">48</td><td class="num">30.00</td><td class="num">75.66</td></tr>
 </table>
 
+<figure><img src="figures/fig1-architecture.png" alt="Qwen4 layer map and loop schedules"><figcaption><b>Figure 1.</b> (a) The 40-layer Qwen4-35B-A3B stack: linear-attention (Gated DeltaNet) blocks in blue, sparse-attention blocks in orange, three-to-one within each group of four; the looped block is zero-based layers 20–23. (b) Execution schedules for the 1×, 2×, and 3× builds. The loop turns 40 parameter layers into 44 or 48 graph steps without adding parameters; grey segments are the unchanged base pass and tail, red segments are the repeated block with its own cache state.</figcaption></figure>
+
 At 4096 tokens the single-pass build uses 80 MiB of main KV, 20 MiB of indexer KV, and 63.09 MiB of recurrent buffers; each added pass increases these by about 8, 2, and 6.29 MiB, i.e. 16.29 MiB per added pass. The increments are linear in context length for the attention caches and constant for the recurrent state.
 
 ### 3.3 Residual writeback
 
 A looped block produces several candidate updates for the same residual position. The naive choice is to let the last pass win; the runtime also supports a fixed mixing coefficient. In the 2× build, layer 24 reads
 
-<div class="equation">h<sub>24</sub> = A + α · (B − A),&nbsp;&nbsp;&nbsp;α = 1 − e<sup>−λ</sup></div>
+<div class="equation"><i>h</i><sub>24</sub> = <i>A</i> + α(<i>B</i> − <i>A</i>),&nbsp;&nbsp;&nbsp;α = 1 − e<sup>−λ</sup></div>
 
 where `A` is the first-pass output of the block and `B` the second-pass output, and `λ` is set by `QWEN4_LOOP_DECAY` (α = 0.5 at λ = ln 2). α = 1 is the full-strength loop; α = 0 reduces exactly to the single-pass model. The coefficient is shared by all tokens and all four layers; there is no learned gate. This is the deliberate simplification relative to GLM-5.4's per-token write gate, and our results should be read as a lower bound on what a trained gate could achieve.
 
@@ -245,7 +249,7 @@ All tested looped builds answer image questions correctly on the rendered probes
 <tr><td>3× loop</td><td>✓ 42</td><td>31 (expected 37)</td><td>✓ red circle, blue square, green triangle</td><td>✓</td><td>Tokyo</td></tr>
 </table>
 
-<figure><img src="figures/fig5-image-probes.png" alt="Image probes"><figcaption><b>Figure 5.</b> The image probes and the looped runtime's answers. The two seven-segment number images are drawn deterministically by the probe script; the shape image is a 480 × 480 render with three coloured objects; the text image uses a regular font and is only generated when Pillow is available. All three builds read 42 and all three shapes correctly; the second seven-segment number is misread as 31 by every build, while the regular-font image is transcribed exactly.</figcaption></figure>
+<figure class="fig-compact"><img src="figures/fig5-image-probes.png" alt="Image probes"><figcaption><b>Figure 5.</b> The image probes and the looped runtime's answers. The two seven-segment number images are drawn deterministically by the probe script; the shape image is a 480 × 480 render with three coloured objects; the text image uses a regular font and is only generated when Pillow is available. All three builds read 42 and all three shapes correctly; the second seven-segment number is misread as 31 by every build, while the regular-font image is transcribed exactly.</figcaption></figure>
 
 Two conclusions follow. First, the loop patch composes with the multimodal projector: image embeddings enter the same repeated block and the model answers about them, which was the open question. Second, the runtime is a community implementation, not a replacement for the upstream Qwen4 processor; the image path is only as good as the projector/decoding configuration, and our small probe set should not be read as an OCR or grounding benchmark.
 
@@ -342,11 +346,11 @@ Local-layer looping is structurally attractive — parameters are shared, memory
 <h2 class="section">Appendix B. Negative results in one place</h2>
 <ul>
 <li>D (per-token FFN routing): theoretical 1.186× FFN FLOPs, measured +9.7% decode latency; not trained.</li>
-<li>E (64-position window KV): no quality separation from C (math 4:3, p = 1.000), +3.12 ms/token decode (+5.4%), +1 MiB state.</li>
+<li>E (64-position window KV): no quality separation from C (math 3 vs 4, p = 1.000), +3.12 ms/token decode (+5.4%), +1 MiB state.</li>
 <li>F (idle ticks): gates open (44% of 144 gates ≥ 0.01, max |tanh λ| = 0.0288) but no quality separation; +278 ms prefill, 3.1× training time, +3.2 GiB peak memory.</li>
 <li>2× Qwen4 at full writeback: GPQA 65/198 vs 81/198, 19 gained, 35 lost, p = 0.040.</li>
-<li>Second seven-segment digit image: read as 31 instead of 37 in the 1× and 3× builds.</li>
-<li>SLH loop gate: tanh γ ≈ 0.015–0.017 after training; second pass contributes ≈1.6%.</li>
+<li>Second seven-segment digit image: read as 31 instead of 37 in every tested build.</li>
+<li>SLH loop gate: tanh γ ≈ 0.0150–0.0166 after training; second pass contributes ≈1.6%.</li>
 </ul>
 
 <h2 class="section">Appendix C. Commands</h2>
