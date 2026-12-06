@@ -4,7 +4,7 @@
 
 **Yian Wang** · Independent Research · Technical report, December 2026
 
-📄 **Paper:** [PDF](paper/paper.pdf) · [HTML](paper/paper.html) · [Markdown source](paper/paper.md)
+📄 **Paper:** [PDF](paper/paper.pdf) · [HTML](paper/paper.html) · [Markdown source](paper/paper.md) · [arXiv source](paper/arxiv/) (LaTeX, 18 pp.)
 🤗 **Report repository:** [Shokou1/looped-qwen4-report](https://huggingface.co/Shokou1/looped-qwen4-report) (bilingual abstract, PDF, full evidence)
 🤗 **Models:** [2x-q4](https://huggingface.co/Shokou1/Looped-Qwen4-35B-A3B-2x-q4) · [3x-q4](https://huggingface.co/Shokou1/Looped-Qwen4-35B-A3B-3x-q4) · [2x-q3](https://huggingface.co/Shokou1/Looped-Qwen4-35B-A3B-2x-q3) · [3x-q3](https://huggingface.co/Shokou1/Looped-Qwen4-35B-A3B-3x-q3)
 
