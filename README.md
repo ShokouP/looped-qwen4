@@ -10,6 +10,13 @@
 
 **Collection:** [Looped Qwen4-35B-A3B](https://huggingface.co/collections/Shokou1/looped-qwen4-35b-a3b-6b14dcff7612721c640595b9) · **Project page:** [Space](https://huggingface.co/spaces/Shokou1/Looped-Qwen4)
 
+[![Paper PDF](https://img.shields.io/badge/paper-PDF-1f4e8c.svg)](paper/paper.pdf)
+[![Report on Hugging Face](https://img.shields.io/badge/Hugging%20Face-report-yellow.svg)](https://huggingface.co/Shokou1/looped-qwen4-report)
+[![Collection](https://img.shields.io/badge/Hugging%20Face-collection-orange.svg)](https://huggingface.co/collections/Shokou1/looped-qwen4-35b-a3b-6b14dcff7612721c640595b9)
+[![Project page](https://img.shields.io/badge/Hugging%20Face-Space-blue.svg)](https://huggingface.co/spaces/Shokou1/Looped-Qwen4)
+[![2x-q4 downloads](https://img.shields.io/badge/dynamic/json?label=2x-q4%20downloads&query=%24.downloads&url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2FShokou1%2FLooped-Qwen4-35B-A3B-2x-q4&color=brightgreen.svg)](https://huggingface.co/Shokou1/Looped-Qwen4-35B-A3B-2x-q4)
+[![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+
 ---
 
 ## Abstract
