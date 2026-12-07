@@ -1,117 +1,147 @@
 [
   {
+    "id": "Shokou1/Looped-Qwen4-35B-A3B-2x-q4",
+    "downloads": 6725,
+    "likes": 1,
+    "createdAt": "2026-12-04"
+  },
+  {
     "id": "Shokou1/Looped-Qwen4-35B-A3B-3x-q4",
-    "downloads": 3104,
+    "downloads": 3474,
     "likes": 3,
     "createdAt": "2026-12-04"
   },
   {
-    "id": "Shokou1/Looped-Qwen4-35B-A3B-2x-q4",
-    "downloads": 2527,
-    "likes": 1,
-    "createdAt": "2026-12-04"
+    "id": "TheBi11iona1re/Qwen4-35B-A3B-OBLITERATED-Looped-Q4_K_M-GGUF",
+    "downloads": 2546,
+    "likes": 4,
+    "createdAt": "2026-12-06"
   },
   {
     "id": "Shokou1/Looped-Qwen4-35B-A3B-2x-q3",
-    "downloads": 2164,
+    "downloads": 2214,
     "likes": 1,
     "createdAt": "2026-12-04"
   },
   {
-    "id": "tejadabheja/Looped-Qwen3.8-27B-DioLLLE8-1M-MLX",
-    "downloads": 1521,
-    "likes": 3,
-    "createdAt": "2026-11-30"
-  },
-  {
-    "id": "ramgpt/Looped-Qwen3.8-27B-Q2_K-GGUF",
-    "downloads": 1138,
-    "likes": 1,
-    "createdAt": "2026-12-02"
-  },
-  {
     "id": "Shokou1/Looped-Qwen4-35B-A3B-3x-q3",
-    "downloads": 1115,
+    "downloads": 1574,
     "likes": 2,
     "createdAt": "2026-12-04"
   },
   {
+    "id": "tejadabheja/Looped-Qwen3.8-27B-DioLLLE8-1M-MLX",
+    "downloads": 1566,
+    "likes": 3,
+    "createdAt": "2026-11-30"
+  },
+  {
+    "id": "AtomicChat/Qwen4-35B-A3B-Looped-AD-Q4",
+    "downloads": 1301,
+    "likes": 0,
+    "createdAt": "2026-12-05"
+  },
+  {
+    "id": "ramgpt/Looped-Qwen3.8-27B-Q2_K-GGUF",
+    "downloads": 1159,
+    "likes": 1,
+    "createdAt": "2026-12-02"
+  },
+  {
     "id": "jakeatx/qwen3.8-27b-Swift1.5-Uncensored-ATX-AI4-Looped-GGUF",
-    "downloads": 811,
+    "downloads": 841,
     "likes": 1,
     "createdAt": "2026-12-03"
   },
   {
     "id": "jakeatx/qwen3.8-27b-Swift1.5-Uncensored-ATX-12GB-3.0bpw-Looped-GGUF",
-    "downloads": 770,
+    "downloads": 787,
     "likes": 1,
     "createdAt": "2026-12-03"
   },
   {
     "id": "WaveCut/Looped-Qwen3.8-27B-Adapter-NInfer-v3",
-    "downloads": 726,
+    "downloads": 742,
     "likes": 6,
     "createdAt": "2026-11-30"
   },
   {
     "id": "junafinity/Ternary-Bonsai-2.5-27B-Uncensored-Looped-vllm",
-    "downloads": 667,
+    "downloads": 684,
     "likes": 3,
     "createdAt": "2026-11-30"
   },
   {
     "id": "ramachandrajoshi/LoopedPhai-A1-35B",
-    "downloads": 591,
+    "downloads": 612,
     "likes": 1,
     "createdAt": "2026-12-01"
   },
   {
-    "id": "TheBi11iona1re/Qwen4-35B-A3B-OBLITERATED-Looped-Q4_K_M-GGUF",
-    "downloads": 306,
-    "likes": 3,
-    "createdAt": "2026-12-06"
-  },
-  {
-    "id": "SargeDev/Qwen4-35B-A3B-Looped-2X",
-    "downloads": 301,
-    "likes": 0,
-    "createdAt": "2026-12-05"
-  },
-  {
     "id": "WaveCut/Looped-Qwen4-35B-A3B-Adapter-NInfer-v3",
-    "downloads": 263,
+    "downloads": 394,
     "likes": 2,
     "createdAt": "2026-12-05"
   },
   {
-    "id": "iamkrazee/Looped-Bonsai2.5-27b-sidecar",
-    "downloads": 234,
-    "likes": 4,
-    "createdAt": "2026-12-03"
-  },
-  {
-    "id": "SargeDev/Qwen4-35B-A3B-Looped-3X",
-    "downloads": 205,
+    "id": "SargeDev/Qwen4-35B-A3B-Looped-2X",
+    "downloads": 318,
     "likes": 0,
     "createdAt": "2026-12-05"
   },
   {
     "id": "SargeDev/Qwen4-35B-A3B-3X-Looped-Uncensored-Heretic",
-    "downloads": 165,
-    "likes": 2,
+    "downloads": 273,
+    "likes": 3,
+    "createdAt": "2026-12-05"
+  },
+  {
+    "id": "iamkrazee/Looped-Bonsai2.5-27b-sidecar",
+    "downloads": 253,
+    "likes": 4,
+    "createdAt": "2026-12-03"
+  },
+  {
+    "id": "SargeDev/Qwen4-35B-A3B-Looped-3X",
+    "downloads": 219,
+    "likes": 0,
     "createdAt": "2026-12-05"
   },
   {
     "id": "SargeDev/Qwen4-35B-A3B-Unbound-2X-Looped-Uncensored",
-    "downloads": 135,
+    "downloads": 162,
     "likes": 1,
     "createdAt": "2026-12-05"
   },
   {
+    "id": "Arrosam/Looped-Qwen4-35B-A3B-oQ6e-mtp-max-context",
+    "downloads": 154,
+    "likes": 0,
+    "createdAt": "2026-12-06"
+  },
+  {
+    "id": "junafinity/Looped-Qwen4-35B-A3B-Uncensored",
+    "downloads": 131,
+    "likes": 1,
+    "createdAt": "2026-12-05"
+  },
+  {
+    "id": "infosave/Looped-Qwen4-35B-A3B-cmf",
+    "downloads": 103,
+    "likes": 3,
+    "createdAt": "2026-12-05"
+  },
+  {
     "id": "SV212/Qwen3.6-35B-A3B-Looped",
-    "downloads": 79,
+    "downloads": 82,
     "likes": 1,
     "createdAt": "2026-12-02"
+  },
+  {
+    "id": "jayasuryajsk/Looped-Qwen4-35B-A3B-Stage1",
+    "downloads": 76,
+    "likes": 0,
+    "createdAt": "2026-12-04"
   },
   {
     "id": "yetalabs/qwen-3.8-27b-looped",
@@ -120,33 +150,15 @@
     "createdAt": "2026-10-19"
   },
   {
-    "id": "jayasuryajsk/Looped-Qwen4-35B-A3B-Stage1",
-    "downloads": 71,
-    "likes": 0,
-    "createdAt": "2026-12-04"
-  },
-  {
     "id": "jayasuryajsk/Looped-Qwen4-35B-A3B-Stage2",
-    "downloads": 47,
+    "downloads": 54,
     "likes": 0,
     "createdAt": "2026-12-04"
-  },
-  {
-    "id": "junafinity/Looped-Qwen4-35B-A3B-Uncensored",
-    "downloads": 28,
-    "likes": 1,
-    "createdAt": "2026-12-05"
-  },
-  {
-    "id": "infosave/Looped-Qwen4-35B-A3B-cmf",
-    "downloads": 11,
-    "likes": 3,
-    "createdAt": "2026-12-05"
   },
   {
     "id": "sliderforthewin/Looped-Qwen4-35B-A3B",
     "downloads": 0,
-    "likes": 239,
+    "likes": 287,
     "createdAt": "2026-12-05"
   },
   {
@@ -228,12 +240,6 @@
     "createdAt": "2026-12-05"
   },
   {
-    "id": "AtomicChat/Qwen4-35B-A3B-Looped-AD-Q4",
-    "downloads": 0,
-    "likes": 0,
-    "createdAt": "2026-12-05"
-  },
-  {
     "id": "emee-ai/Looped-Qwen4-35B-A3B",
     "downloads": 0,
     "likes": 0,
@@ -252,9 +258,15 @@
     "createdAt": "2026-12-06"
   },
   {
-    "id": "Arrosam/Looped-Qwen4-35B-A3B-oQ6e-mtp-max-context",
+    "id": "xdannys9/Qwen4-35B-A3B-looped-pi-adapted",
     "downloads": 0,
     "likes": 0,
-    "createdAt": "2026-12-06"
+    "createdAt": "2026-12-07"
+  },
+  {
+    "id": "sakasurya/qwen4-35b-looped",
+    "downloads": 0,
+    "likes": 0,
+    "createdAt": "2026-12-07"
   }
 ]
