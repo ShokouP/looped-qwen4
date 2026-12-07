@@ -38,6 +38,7 @@ This repository holds **the paper only**:
 | `paper/paper.md` | Markdown source |
 | `paper/style.css`, `paper/build.py` | Stylesheet and Markdown-to-HTML build script |
 | `paper/figures/` | All five figures and their generator (`make_figures.py`) |
+| `assets/` | Download-count positioning snapshot (2026-12-07) and its source JSON |
 
 ## Where the rest lives
 
@@ -58,6 +59,18 @@ This repository holds **the paper only**:
 | Image input | all builds read `42` and three coloured shapes; regular-font "QWEN4 37" transcribed exactly |
 
 The full results, the negative ones, and the statistical caveats are in the paper.
+
+## Where the builds sit
+
+![Looped-transformer derivatives with ≥25 B parameters](assets/looped-25b-position.png)
+
+Snapshot of Hugging Face looped-transformer derivatives with **≥25 B parameters** (2026-12-07,
+source data in `assets/looped-25b-2026-12-07.json`). The four Looped Qwen4 builds carry the
+highest cumulative download counts in this set (3,104 / 2,527 / 2,164 / 1,115), followed by the
+Qwen3.8-27B loop derivatives. Likes remain low, and several listed repositories have zero
+query-counted downloads, so likes and downloads are not directly comparable. Download counts are
+batch-updated and include traffic from the Qwen4 release. This is a positioning snapshot, not a
+quality claim.
 
 ## Data sources and provenance
 
